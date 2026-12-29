@@ -4,6 +4,12 @@
 
 POTO, yaşadığı küçük kasabada daha önce görmediği gizemli bir kapıyla karşılaşan Poto’nun keşif yolculuğunu anlatan bir 2D platform oyunudur. Proje, ders kapsamında sağlanan Godot 2D Platformer Starter Kit’i temel alır.
 
+## Proje Bağlantıları
+
+- [Itch.io – Oyunu Oyna](https://selengurses.itch.io/poto)
+- [PFG Platform Games – Game Jam](https://itch.io/jam/pfg-platform-games/rate/5824961)
+- [YouTube – Oynanış Videosu](YOUTUBE_LINKI)
+
 ## Oynanış
 
 On bölüm boyunca platformlardan ilerle, düşmanların üzerine zıpla ve tuzaklardan kaç. İlk dokuz bölümün çıkışı için kapıyla aynı renkteki anahtarı topla. Son bölümde gizemli kapı açıktır.
