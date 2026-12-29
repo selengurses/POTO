@@ -1,0 +1,250 @@
+[gd_scene format=4 uid="uid://bjb3dx2x4bocm"]
+
+[ext_resource type="PackedScene" path="res://extensions/star.tscn" id="star"]
+
+[ext_resource type="SpriteFrames" path="res://extensions/snail.tres" id="ground_enemy"]
+[ext_resource type="Script" path="res://extensions/hud.gd" id="hud"]
+[ext_resource type="PackedScene" uid="uid://cyti38f0lagf2" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="1_es7ky"]
+[ext_resource type="PackedScene" uid="uid://towe6jtciome" path="res://Scenes/Levels/Level_03.tscn" id="2_82bm0"]
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="2_lpo2y"]
+[ext_resource type="VideoStream" uid="uid://0cusbw1yufun" path="res://Videos/BÖLÜM-3_E-GEÇMEYİ-BAŞARDIN_.ogv" id="3_72l3o"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="3_nht2m"]
+[ext_resource type="Script" uid="uid://g6oa1rfikatd" path="res://Scripts/GameManager.gd" id="4_ndpt4"]
+[ext_resource type="PackedScene" uid="uid://ctvmpjbtl6jlw" path="res://Scenes/Prefabs/key.tscn" id="5_82bm0"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="5_8107p"]
+[ext_resource type="Script" uid="uid://domyi75bwl5ad" path="res://Scripts/GameUI.gd" id="6_um0jo"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="7_ns8o6"]
+[ext_resource type="TileSet" uid="uid://txgs4rifekuk" path="res://new_tile_set.tres" id="8_20c78"]
+[ext_resource type="FontFile" uid="uid://dpo0oahgr7bj4" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="8_doswy"]
+[ext_resource type="PackedScene" uid="uid://cb4kb8up08cx5" path="res://Scenes/Prefabs/rotating.tscn" id="9_enwln"]
+[ext_resource type="PackedScene" uid="uid://c3np1vti8icmg" path="res://Scenes/Prefabs/Enemy.tscn" id="11_lvv4x"]
+[ext_resource type="Script" path="res://extensions/landscape.gd" id="land"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/2_0.png" id="sky0"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/2_1.png" id="sky1"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/2_2.png" id="sky2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cagf"]
+atlas = ExtResource("5_8107p")
+region = Rect2(512, 320, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82bm0"]
+atlas = ExtResource("5_8107p")
+region = Rect2(584, 272, 48, 32)
+
+[node name="Level_02" type="Node2D" unique_id=525724105]
+
+[node name="LevelFinishDoor" parent="." unique_id=2048130603 instance=ExtResource("1_es7ky")]
+position = Vector2(1930, 402)
+next_scene = ExtResource("2_82bm0")
+ending_video = ExtResource("3_72l3o")
+
+[node name="Sprite2D" parent="LevelFinishDoor" index="0" unique_id=1888693934]
+position = Vector2(0, -47)
+texture = SubResource("AtlasTexture_3cagf")
+
+[node name="Player" parent="." unique_id=1660844614 instance=ExtResource("2_lpo2y")]
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1462766944]
+position = Vector2(16, 36)
+limit_left = 0
+limit_right = 2047
+limit_bottom = 705
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="." unique_id=241966028]
+
+[node name="Coin" parent="Coins" unique_id=606878326 instance=ExtResource("3_nht2m")]
+position = Vector2(586, 285)
+
+[node name="Coin2" parent="Coins" unique_id=1292160386 instance=ExtResource("3_nht2m")]
+position = Vector2(782, 244)
+
+[node name="Coin4" parent="Coins" unique_id=558536610 instance=ExtResource("3_nht2m")]
+position = Vector2(1573, 548)
+
+[node name="key" parent="Coins" unique_id=2127213117 instance=ExtResource("5_82bm0")]
+position = Vector2(990, 549)
+is_key = true
+
+[node name="Sprite2D" parent="Coins/key" index="0" unique_id=2098246619]
+region_rect = Rect2(584, 272, 48, 32)
+
+[node name="GameManager" type="Node2D" parent="." unique_id=2078176401]
+script = ExtResource("4_ndpt4")
+
+[node name="Level" type="Node2D" parent="." unique_id=1312752172]
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=1285936304 groups=["Traps"]]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAKAAgAAQAAAAcAAAALAAgAAQAAAAcAAAAMAAgAAQAAAAcAAAANAAgAAQAAAAcAAAAGAAgAAQAAAAcAAAAHAAgAAQAAAAcAAAAIAAgAAQAAAAcAAAAJAAgAAQAAAAcAAAA=")
+tile_set = ExtResource("8_20c78")
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=1714488872]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAcAAQADAAsAAAABAAcAAQADAAsAAAACAAcAAQADAAsAAAADAAcAAQADAAsAAAAEAAcAAQADAAsAAAAFAAcAAQADAAsAAAAAAAgAAQAAAAsAAAAAAAkAAQAAAAsAAAABAAgAAQAAAAsAAAABAAkAAQAAAAsAAAACAAgAAQAAAAsAAAACAAkAAQAAAAsAAAADAAgAAQAAAAsAAAADAAkAAQAAAAsAAAAEAAgAAQAAAAsAAAAEAAkAAQAAAAsAAAAFAAgAAQAAAAsAAAAFAAkAAQAAAAsAAAAGAAkAAQAAAAsAAAAHAAkAAQAAAAsAAAAIAAkAAQAAAAsAAAAJAAkAAQAAAAsAAAASAAkAAQAAAAsAAAATAAkAAQAAAAsAAAAUAAkAAQAAAAsAAAAVAAkAAQAAAAsAAAARAAkAAQAAAAsAAAAKAAkAAQAAAAsAAAALAAkAAQAAAAsAAAAMAAkAAQAAAAsAAAANAAkAAQAAAAsAAAAOAAkAAQAAAAsAAAAPAAkAAQAAAAsAAAAQAAkAAQAAAAsAAAAAAAoAAQAAAAsAAAABAAoAAQAAAAsAAAACAAoAAQAAAAsAAAADAAoAAQAAAAsAAAAEAAoAAQAAAAsAAAAFAAoAAQAAAAsAAAAGAAoAAQAAAAsAAAAHAAoAAQAAAAsAAAAIAAoAAQAAAAsAAAAJAAoAAQAAAAsAAAAKAAoAAQAAAAsAAAALAAoAAQAAAAsAAAAMAAoAAQAAAAsAAAANAAoAAQAAAAsAAAAOAAoAAQAAAAsAAAAPAAoAAQAAAAsAAAAQAAoAAQAAAAsAAAARAAoAAQAAAAsAAAASAAoAAQAAAAsAAAATAAoAAQAAAAsAAAAUAAoAAQAAAAsAAAAVAAoAAQAAAAsAAAAcAAcAAQADAAsAAAAdAAcAAQADAAsAAAAeAAcAAQADAAsAAAAWAAkAAQAAAAsAAAAWAAoAAQAAAAsAAAAXAAoAAQAAAAsAAAAXAAkAAQAAAAsAAAAXAAgAAQAAAAsAAAAYAAoAAQAAAAsAAAAZAAoAAQAAAAsAAAAaAAoAAQAAAAsAAAAbAAkAAQAAAAsAAAAcAAoAAQAAAAsAAAAcAAkAAQAAAAsAAAAcAAgAAQAAAAsAAAAdAAkAAQAAAAsAAAAdAAgAAQAAAAsAAAAeAAkAAQAAAAsAAAAfAAkAAQAAAAsAAAAfAAgAAQAAAAsAAAAeAAoAAQAAAAsAAAAdAAoAAQAAAAsAAAAbAAoAAQAAAAsAAAAeAAgAAQAAAAsAAAAfAAoAAQAAAAsAAAAfAAcAAQADAAsAAAAHAAYAAQAJAAsAAAAIAAYAAQAJAAsAAAAKAAUAAQAJAAsAAAANAAQAAQAJAAsAAAAOAAQAAQADAAsAAAALAAUAAQAJAAsAAAAXAAQAAQADAAsAAAAXAAUAAQAAAAsAAAAXAAYAAQAAAAsAAAAXAAcAAQAAAAsAAAAOAAUAAQAAAAsAAAAOAAYAAQAAAAsAAAAOAAcAAQAAAAsAAAAOAAgAAQAAAAsAAAARAAcAAQADAAsAAAATAAYAAQADAAsAAAAVAAUAAQADAAsAAAARAAYAAAACAAUAAAATAAUAAAACAAUAAAAVAAQAAAACAAUAAAARAAgAAQAAAAsAAAAaAAkAAQAAAAsAAAAYAAkAAQADAAsAAAAZAAkAAQADAAsAAAAaAAgAAQADAAsAAAAbAAgAAQADAAsAAAAQAAgAAQAAAAsAAAAaAAUAAQAJAAsAAAA=")
+tile_set = ExtResource("8_20c78")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=1406109958]
+unique_name_in_owner = true
+position = Vector2(232, 328)
+
+[node name="Rotating" parent="Level" unique_id=1656001554 instance=ExtResource("9_enwln")]
+position = Vector2(1191, 541)
+
+[node name="Rotating2" parent="Level" unique_id=1479820854 instance=ExtResource("9_enwln")]
+position = Vector2(1256, 541)
+
+[node name="Rotating3" parent="Level" unique_id=320964625 instance=ExtResource("9_enwln")]
+position = Vector2(1313, 471)
+
+[node name="Rotating4" parent="Level" unique_id=249527495 instance=ExtResource("9_enwln")]
+position = Vector2(1378, 467)
+
+[node name="Rotating5" parent="Level" unique_id=1823395015 instance=ExtResource("9_enwln")]
+position = Vector2(1438, 414)
+
+[node name="Enemy" parent="Level" unique_id=240467177 instance=ExtResource("11_lvv4x")]
+position = Vector2(1820, 463)
+
+[node name="AnimatedSprite2D" parent="Level/Enemy" index="0" unique_id=292875982]
+position = Vector2(0, -38.92)
+scale = Vector2(-0.81, 0.81)
+sprite_frames = ExtResource("ground_enemy")
+
+[node name="TutorialText" type="Node2D" parent="." unique_id=156415074]
+
+[node name="Credits" type="Label" parent="TutorialText" unique_id=1459805296]
+offset_left = 1416.0
+offset_top = 256.0
+offset_right = 1694.0
+offset_bottom = 382.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="DiscoveryStar" parent="." instance=ExtResource("star")]
+position = Vector2(898, 94)
+star_id = 2
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=1689635615]
+
+[node name="GameUI" type="Control" parent="UserInterface" unique_id=2133035251]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_um0jo")
+
+[node name="Score" type="Control" parent="UserInterface/GameUI" unique_id=808880825]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score" unique_id=1574486993]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 116.0
+offset_bottom = 116.0
+texture = ExtResource("7_ns8o6")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score" unique_id=827829555]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="KeyCounter" type="Control" parent="UserInterface/GameUI" unique_id=934825546]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 140.0
+offset_right = 180.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/KeyCounter" unique_id=1979154002]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 24.0
+offset_right = 113.0
+offset_bottom = 124.0
+texture = SubResource("AtlasTexture_82bm0")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/KeyCounter" unique_id=1327655885]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1453831722]
+z_index = -10
+scroll_scale = Vector2(0.055, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1556153760]
+texture_filter = 1
+texture = ExtResource("sky0")
+centered = false
+
+[node name="FarHills" type="Parallax2D" parent="."]
+z_index = -9
+scroll_scale = Vector2(0.18, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="FarHills"]
+texture_filter = 1
+texture = ExtResource("sky1")
+centered = false
+
+[node name="NearHills" type="Parallax2D" parent="."]
+z_index = -8
+scroll_scale = Vector2(0.34, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="NearHills"]
+texture_filter = 1
+texture = ExtResource("sky2")
+centered = false
+
+[node name="Progress" type="Control" parent="UserInterface"]
+script = ExtResource("hud")
+level = 2
+
+[editable path="LevelFinishDoor"]
+[editable path="Coins/key"]
+
+[editable path="Level/Enemy"]

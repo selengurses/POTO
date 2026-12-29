@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bssjjygu83iwl"]
+
+[ext_resource type="Script" uid="uid://da11xjja1ocm7" path="res://Scripts/AudioManager.gd" id="1_hp1cr"]
+[ext_resource type="AudioStream" uid="uid://ce7drldgakvm1" path="res://Assets/Sound/FX/DS_Game_Platformer_Jump_01.wav" id="2_84782"]
+[ext_resource type="AudioStream" uid="uid://cputx0cx0snfv" path="res://Assets/Sound/FX/DS_Game_Retro_Coin_Collect_01.wav" id="3_84782"]
+[ext_resource type="AudioStream" uid="uid://b5gyns7mtiq0d" path="res://Assets/Sound/FX/hurt.wav" id="4_84782"]
+[ext_resource type="AudioStream" uid="uid://dor3502skiycn" path="res://Assets/Sound/FX/DS_UI_Clear_Bell_Ding_01.wav" id="5_y7mjd"]
+
+[node name="AudioManager" type="Node" unique_id=1565652129]
+script = ExtResource("1_hp1cr")
+
+[node name="JumpSfx" type="AudioStreamPlayer" parent="." unique_id=1593570429]
+stream = ExtResource("2_84782")
+volume_db = -3.0
+
+[node name="CoinPickup" type="AudioStreamPlayer" parent="." unique_id=1905358255]
+stream = ExtResource("3_84782")
+
+[node name="DeathSfx" type="AudioStreamPlayer" parent="." unique_id=1957612261]
+stream = ExtResource("4_84782")
+volume_db = -3.0
+
+[node name="RespawnSfx" type="AudioStreamPlayer" parent="." unique_id=207664448]
+
+[node name="LevelCompleteSfx" type="AudioStreamPlayer" parent="." unique_id=1987739895]
+stream = ExtResource("5_y7mjd")
+volume_db = -4.0

@@ -1,0 +1,35 @@
+# Godot caches and local credentials
+/.godot/
+/.import/
+/.mono/
+export.cfg
+export_credentials.cfg
+*.translation
+mono_crash.*.json
+
+# Local backups, tests and development notes
+/.backups/
+/DynaPuff.zip
+/Assets/Fonts/Star Choco.ttf
+/Assets/Fonts/Star Choco.ttf.import
+/reports/
+/dev-reports/
+/test-results/
+*_qa.gd
+*_qa.gd.uid
+*.tmp
+*.log
+*.bak
+*.kanban
+
+# Local player data and release binaries
+poto_collection.cfg*
+poto_settings.cfg*
+/build/
+/builds/
+/exports/
+/dist/
+*.exe
+*.pck
+*.exe.zip
+*.pck.zip

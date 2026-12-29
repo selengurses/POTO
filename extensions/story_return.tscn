@@ -1,0 +1,342 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/cinematic.gd" id="script"]
+[ext_resource type="PackedScene" path="res://extensions/mystery_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://extensions/cinematic_poto.tscn" id="poto"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="font"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_UI_Clear_Bell_Ding_01.wav" id="chime"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_UI_Tiny_Click_01.wav" id="click"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="tiles"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-backgrounds-double.png" id="bg"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/town_0.png" id="town0"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/town_1.png" id="town1"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/town_2.png" id="town2"]
+
+[sub_resource type="AtlasTexture" id="rock"]
+atlas = ExtResource("tiles")
+region = Rect2(585,65,64,64)
+filter_clip = true
+
+[sub_resource type="Animation" id="sequence"]
+resource_name = "sequence"
+length = 3.65
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Composition/Passage:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Composition/Town:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Composition/Passage/Poto:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Walk"]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Composition/Passage/Poto:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.91),
+"transitions": PackedFloat32Array(1.45, 1.45),
+"update": 0,
+"values": [Vector2(536, 480), Vector2(690, 480)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Composition/Passage/Poto:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.57, 0.94),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45),
+"update": 0,
+"values": [1, 1, 0]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Composition/Town/Poto:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.96, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["Walk", "Jump", "Idle"]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Composition/Town/Poto:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.15, 1.94, 2.27, 2.66, 3.65),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(728, 480), Vector2(725, 480), Vector2(580, 480), Vector2(557, 437), Vector2(542, 480), Vector2(542, 480)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Composition/Town/Poto:flip_h")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.74),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Composition/Town/Poto:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.17, 1.55),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Composition/Light:color:a")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.68, 1.1, 1.21, 1.62, 3.65),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 0, 0.98, 0.98, 0, 0]
+}
+tracks/10/type = "method"
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.64),
+"transitions": PackedFloat32Array(1),
+"values": [{"method": &"chime", "args": []}]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {&"sequence": SubResource("sequence")}
+
+[node name="StoryReturn" type="Control"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+script = ExtResource("script")
+opening = false
+
+[node name="Margin" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.84, 0.88, 0.86, 1)
+
+[node name="Composition" type="Node2D" parent="."]
+
+
+[node name="Passage" type="Node2D" parent="Composition"]
+
+
+[node name="Sky" type="ColorRect" parent="Composition/Passage"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.34,0.34,0.53,1)
+
+
+[node name="Distance" type="Polygon2D" parent="Composition/Passage"]
+polygon = PackedVector2Array(0,460, 0,334, 145,270, 330,324, 510,205, 685,296, 900,247, 1152,335, 1152,520)
+color = Color(0.49,0.46,0.65,1)
+
+
+[node name="Stone0" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(0, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone1" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(64, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone2" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(128, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone3" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(192, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone4" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(256, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone5" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(320, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone6" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(384, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone7" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(448, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone8" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(512, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone9" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(576, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone10" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(640, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone11" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(704, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone12" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(768, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone13" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(832, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone14" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(896, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone15" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(960, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone16" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(1024, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone17" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(1088, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Stone18" type="Sprite2D" parent="Composition/Passage"]
+position = Vector2(1152, 543)
+scale = Vector2(1, 1)
+texture = SubResource("rock")
+
+[node name="Door" parent="Composition/Passage" instance=ExtResource("door")]
+position = Vector2(690, 424)
+scale = Vector2(1.42, 1.42)
+openness = 1.0
+
+[node name="Poto" parent="Composition/Passage" instance=ExtResource("poto")]
+position = Vector2(536, 480)
+scale = Vector2(0.90, 0.90)
+
+[node name="Town" type="Node2D" parent="Composition"]
+visible = false
+
+[node name="Layer0" type="Sprite2D" parent="Composition/Town"]
+position = Vector2(-36, -20)
+scale = Vector2(3.18, 3.18)
+texture = ExtResource("town0")
+centered = false
+
+[node name="Layer1" type="Sprite2D" parent="Composition/Town"]
+position = Vector2(-36, -20)
+scale = Vector2(3.18, 3.18)
+texture = ExtResource("town1")
+centered = false
+
+[node name="Layer2" type="Sprite2D" parent="Composition/Town"]
+position = Vector2(-36, -20)
+scale = Vector2(3.18, 3.18)
+texture = ExtResource("town2")
+centered = false
+
+[node name="Door" parent="Composition/Town" instance=ExtResource("door")]
+position = Vector2(732, 424)
+scale = Vector2(1.42, 1.42)
+openness = 1.0
+
+[node name="Poto" parent="Composition/Town" instance=ExtResource("poto")]
+position = Vector2(728, 480)
+scale = Vector2(0.90, 0.90)
+
+[node name="Light" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(1, 0.947, 0.846, 0)
+z_index = 4
+
+[node name="Skip" type="Button" parent="Composition"]
+offset_left = 1020.0
+offset_top = 567.0
+offset_right = 1136.0
+offset_bottom = 614.0
+z_index = 5
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+text = "Atla"
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("chime")
+volume_db = -15.0
+pitch_scale = 1.12
+bus = &"SFX"
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("click")
+volume_db = -11.0
+bus = &"UI"
+
+[node name="Timeline" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+

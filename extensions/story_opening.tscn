@@ -1,0 +1,1043 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/cinematic.gd" id="script"]
+[ext_resource type="PackedScene" path="res://extensions/mystery_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://extensions/cinematic_poto.tscn" id="poto"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="font"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_UI_Clear_Bell_Ding_01.wav" id="chime"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_UI_Tiny_Click_01.wav" id="click"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="tiles"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-backgrounds-double.png" id="bg"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/town_0.png" id="town0"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/town_1.png" id="town1"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/town_2.png" id="town2"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/2_0.png" id="meadow"]
+[ext_resource type="Texture2D" path="res://extensions/scenery/3_0.png" id="rocksky"]
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(1, 0.976, 0.91, 0.97)
+border_color = Color(0.27, 0.24, 0.37, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[sub_resource type="AtlasTexture" id="star"]
+atlas = ExtResource("tiles")
+region = Rect2(205,465,44,44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="house"]
+atlas = ExtResource("town2")
+region = Rect2(312, 73, 65, 79)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="purple"]
+atlas = ExtResource("tiles")
+region = Rect2(260,715,64,64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="snow"]
+atlas = ExtResource("tiles")
+region = Rect2(325,910,64,64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="snowbg"]
+atlas = ExtResource("bg")
+region = Rect2(0,1026,512,512)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="rock"]
+atlas = ExtResource("tiles")
+region = Rect2(910,455,64,64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="gem"]
+atlas = ExtResource("tiles")
+region = Rect2(260,195,64,64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="torch"]
+atlas = ExtResource("tiles")
+region = Rect2(65,1105,64,64)
+filter_clip = true
+
+[sub_resource type="Animation" id="sequence"]
+resource_name = "sequence"
+length = 21
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Composition/Town:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 11, 17),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Composition/Town:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4, 7.4, 10.8, 17),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-6, 0), Vector2(-25, -15), Vector2(-25, -15), Vector2(-8, -4)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Composition/Town:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4, 7.4, 10.8, 17),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.045, 1.045), Vector2(1.045, 1.045), Vector2(1.015, 1.015)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Composition/Town/Layer1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 8, 17),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(-36, -20), Vector2(-52, -20), Vector2(-48, -20)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Composition/Town/Layer2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 8, 17),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(-36, -20), Vector2(-61, -20), Vector2(-52, -20)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Composition/Town/Door:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.7, 4.38),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 0, 1]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Composition/Town/Door:openness")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 9, 10.25, 21),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 0, 1, 1]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Composition/Town/Poto:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4, 6.2, 8, 9.45, 9.95, 10.5, 17, 19.35, 21),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(117, 480), Vector2(425, 480), Vector2(558, 480), Vector2(558, 480), Vector2(628, 480), Vector2(640, 438), Vector2(648, 480), Vector2(566, 480), Vector2(732, 480), Vector2(741, 480)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Composition/Town/Poto:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 19.15, 19.65, 21),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [1, 1, 0, 0]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Composition/Town/Poto:animation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 6.2, 8, 9.53, 10.52, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Walk", "Idle", "Walk", "Jump", "Idle", "Walk"]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Composition/Town/Reaction:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 6.3, 8, 9.52, 9.9),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [Vector2(526, 359), Vector2(526, 357), Vector2(526, 351), Vector2(608, 351), Vector2(608, 309)]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Composition/Town/Reaction:modulate:a")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 6.2, 6.55, 7.77, 8, 9.47, 9.65, 10.09, 10.44),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 0, 1, 1, 0, 0, 1, 1, 0]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Composition/Town/Reaction:text")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 9.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["?", "!"]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Composition/Map:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 11, 14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("Composition/Montage:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 14, 17),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/15/type = "value"
+tracks/15/path = NodePath("Composition/Montage/Purple:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/16/type = "value"
+tracks/16/path = NodePath("Composition/Montage/Snow:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 15, 16),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/17/type = "value"
+tracks/17/path = NodePath("Composition/Montage/Tunnels:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/18/type = "value"
+tracks/18/path = NodePath("Composition/Light:color:a")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 10.45, 11, 11.38, 13.78, 14, 14.2, 14.84, 15, 15.17, 15.85, 16, 16.17, 16.79, 17, 17.27, 19.31, 20.1, 21),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 0, 0.95, 0, 0, 0.72, 0, 0, 0.6, 0, 0, 0.58, 0, 0, 0.78, 0, 0, 0.9, 0.98]
+}
+tracks/19/type = "value"
+tracks/19/path = NodePath("Composition/Subtitle:modulate:a")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.4, 3.55, 3.97, 4.27, 7.75, 8.05, 11.1, 11.45, 13.55, 13.96, 17, 17.3, 20.3, 21),
+"transitions": PackedFloat32Array(1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45, 1.45),
+"update": 0,
+"values": [0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+}
+tracks/20/type = "value"
+tracks/20/path = NodePath("Composition/Subtitle/Text:text")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 4, 11, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Poto, yaşadığı küçük kasabanın her köşesini bildiğini sanıyordu.", "Bir gün daha önce hiç görmediği bir kapıyla karşılaştı.", "Meğer keşfedilmeyi bekleyen daha pek çok yer vardı.", "Kasabasının bilinmeyen bölgelerini keşfetmek için küçük bir maceraya çıktı."]
+}
+tracks/21/type = "method"
+tracks/21/path = NodePath(".")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(6.24, 9.08),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{"method": &"chime", "args": []}, {"method": &"chime", "args": []}]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {&"sequence": SubResource("sequence")}
+
+[node name="StoryOpening" type="Control"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+script = ExtResource("script")
+
+[node name="Margin" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.84, 0.88, 0.86, 1)
+
+[node name="Composition" type="Node2D" parent="."]
+
+
+[node name="Town" type="Node2D" parent="Composition"]
+
+
+[node name="Layer0" type="Sprite2D" parent="Composition/Town"]
+position = Vector2(-36, -20)
+scale = Vector2(3.18, 3.18)
+texture = ExtResource("town0")
+centered = false
+
+[node name="Layer1" type="Sprite2D" parent="Composition/Town"]
+position = Vector2(-36, -20)
+scale = Vector2(3.18, 3.18)
+texture = ExtResource("town1")
+centered = false
+
+[node name="Layer2" type="Sprite2D" parent="Composition/Town"]
+position = Vector2(-36, -20)
+scale = Vector2(3.18, 3.18)
+texture = ExtResource("town2")
+centered = false
+
+[node name="Door" parent="Composition/Town" instance=ExtResource("door")]
+position = Vector2(732, 424)
+scale = Vector2(1.42, 1.42)
+
+[node name="Poto" parent="Composition/Town" instance=ExtResource("poto")]
+position = Vector2(117, 480)
+scale = Vector2(0.90, 0.90)
+
+[node name="Reaction" type="Label" parent="Composition/Town"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 52.0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+theme_override_colors/font_color = Color(0.224, 0.208, 0.318, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 41
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Map" type="Node2D" parent="Composition"]
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="Composition/Map"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.71, 0.83, 0.91, 1)
+
+
+[node name="RegionShadow" type="Polygon2D" parent="Composition/Map"]
+polygon = PackedVector2Array(95,323, 156,222, 303,171, 420,193, 540,119, 698,128, 754,173, 893,160, 1020,239, 1052,360, 963,474, 791,501, 647,477, 512,510, 375,473, 245,495, 127,428)
+color = Color(0.48,0.68,0.76,1)
+
+
+[node name="Land" type="Polygon2D" parent="Composition/Map"]
+polygon = PackedVector2Array(99,310, 160,209, 307,158, 424,180, 544,106, 702,115, 758,160, 897,147, 1024,226, 1056,347, 967,461, 795,488, 651,464, 516,497, 379,460, 249,482, 131,415)
+color = Color(0.82,0.88,0.73,1)
+
+
+[node name="KnownTown" type="Polygon2D" parent="Composition/Map"]
+polygon = PackedVector2Array(112,314, 189,231, 319,190, 420,213, 455,293, 405,386, 300,408, 176,385)
+color = Color(0.53,0.77,0.59,1)
+
+
+[node name="Heather" type="Polygon2D" parent="Composition/Map"]
+polygon = PackedVector2Array(475,222, 545,174, 682,173, 726,245, 683,318, 553,316)
+color = Color(0.73,0.69,0.84,1)
+
+
+[node name="Snow" type="Polygon2D" parent="Composition/Map"]
+polygon = PackedVector2Array(774,196, 882,180, 962,229, 1003,307, 943,357, 818,349, 759,279)
+color = Color(0.89,0.94,0.98,1)
+
+
+[node name="Rock" type="Polygon2D" parent="Composition/Map"]
+polygon = PackedVector2Array(588,374, 693,332, 780,380, 763,444, 650,435)
+color = Color(0.73,0.72,0.82,1)
+
+
+[node name="Trail" type="Line2D" parent="Composition/Map"]
+points = PackedVector2Array(244, 360, 337, 325, 442, 338, 524, 282, 619, 272, 695, 322, 796, 299, 865, 256)
+width = 5.0
+default_color = Color(1, 0.96, 0.79, 0.86)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TownSymbol" type="Sprite2D" parent="Composition/Map"]
+position = Vector2(263, 281)
+scale = Vector2(2.4, 2.4)
+texture = SubResource("house")
+
+[node name="KnownStar" type="Sprite2D" parent="Composition/Map"]
+position = Vector2(329, 246)
+scale = Vector2(0.72, 0.72)
+texture = SubResource("star")
+
+[node name="PurpleSymbol" type="Sprite2D" parent="Composition/Map"]
+position = Vector2(606, 244)
+scale = Vector2(0.7, 0.7)
+texture = SubResource("purple")
+
+[node name="SnowSymbol" type="Sprite2D" parent="Composition/Map"]
+position = Vector2(872, 247)
+scale = Vector2(0.68, 0.68)
+texture = SubResource("snow")
+
+[node name="RockSymbol" type="Sprite2D" parent="Composition/Map"]
+position = Vector2(682, 396)
+scale = Vector2(0.67, 0.67)
+texture = SubResource("rock")
+
+[node name="Unexplored1" type="Label" parent="Composition/Map"]
+offset_left = 496.0
+offset_top = 179.0
+offset_right = 541.0
+offset_bottom = 224.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.224, 0.208, 0.318, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Unexplored2" type="Label" parent="Composition/Map"]
+offset_left = 914.0
+offset_top = 245.0
+offset_right = 959.0
+offset_bottom = 290.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.224, 0.208, 0.318, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Unexplored3" type="Label" parent="Composition/Map"]
+offset_left = 723.0
+offset_top = 389.0
+offset_right = 768.0
+offset_bottom = 434.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.224, 0.208, 0.318, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Montage" type="Node2D" parent="Composition"]
+visible = false
+
+[node name="Purple" type="Node2D" parent="Composition/Montage"]
+
+
+[node name="Sky" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("meadow")
+centered = false
+
+[node name="Tuft0" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(0, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft1" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(66, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft2" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(132, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft3" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(198, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft4" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(264, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft5" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(330, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft6" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(396, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft7" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(462, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft8" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(528, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft9" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(594, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft10" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(660, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft11" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(726, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft12" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(792, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft13" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(858, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft14" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(924, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft15" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(990, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft16" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(1056, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft17" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(1122, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Tuft18" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(1188, 538)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("purple")
+
+[node name="Gem" type="Sprite2D" parent="Composition/Montage/Purple"]
+position = Vector2(612, 446)
+scale = Vector2(1.22, 1.22)
+texture = SubResource("gem")
+
+[node name="Snow" type="Node2D" parent="Composition/Montage"]
+visible = false
+
+[node name="Sky" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(0, -210)
+scale = Vector2(2.25, 2.25)
+texture = SubResource("snowbg")
+centered = false
+
+[node name="Snowbank0" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(0, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank1" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(66, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank2" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(132, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank3" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(198, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank4" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(264, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank5" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(330, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank6" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(396, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank7" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(462, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank8" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(528, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank9" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(594, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank10" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(660, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank11" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(726, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank12" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(792, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank13" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(858, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank14" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(924, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank15" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(990, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank16" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(1056, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank17" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(1122, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Snowbank18" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(1188, 540)
+scale = Vector2(1.04, 1.04)
+texture = SubResource("snow")
+
+[node name="Star" type="Sprite2D" parent="Composition/Montage/Snow"]
+position = Vector2(625, 451)
+scale = Vector2(1.14, 1.14)
+texture = SubResource("star")
+
+[node name="Tunnels" type="Node2D" parent="Composition/Montage"]
+visible = false
+
+[node name="Sky" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("rocksky")
+centered = false
+
+[node name="Stone0" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(0, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone1" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(68, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone2" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(136, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone3" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(204, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone4" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(272, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone5" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(340, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone6" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(408, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone7" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(476, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone8" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(544, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone9" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(612, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone10" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(680, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone11" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(748, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone12" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(816, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone13" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(884, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone14" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(952, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone15" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1020, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone16" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1088, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone17" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1156, 33)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone18" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(0, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone19" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(68, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone20" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(136, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone21" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(204, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone22" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(272, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone23" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(340, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone24" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(408, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone25" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(476, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone26" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(544, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone27" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(612, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone28" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(680, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone29" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(748, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone30" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(816, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone31" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(884, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone32" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(952, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone33" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1020, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone34" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1088, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone35" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1156, 101)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone36" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(0, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone37" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(68, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone38" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(136, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone39" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(204, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone40" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(272, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone41" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(340, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone42" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(408, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone43" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(476, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone44" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(544, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone45" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(612, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone46" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(680, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone47" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(748, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone48" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(816, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone49" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(884, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone50" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(952, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone51" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1020, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone52" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1088, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Stone53" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(1156, 541)
+scale = Vector2(1.08, 1.08)
+texture = SubResource("rock")
+
+[node name="Torch" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(479, 487)
+scale = Vector2(1.07, 1.07)
+texture = SubResource("torch")
+
+[node name="Gem" type="Sprite2D" parent="Composition/Montage/Tunnels"]
+position = Vector2(663, 453)
+scale = Vector2(1.24, 1.24)
+texture = SubResource("gem")
+
+[node name="Subtitle" type="Panel" parent="Composition"]
+offset_left = 120.0
+offset_top = 548.0
+offset_right = 1010.0
+offset_bottom = 625.0
+mouse_filter = 2
+z_index = 3
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Text" type="Label" parent="Composition/Subtitle"]
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 872.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.224, 0.208, 0.318, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Light" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(1, 0.947, 0.846, 0)
+z_index = 4
+
+[node name="Skip" type="Button" parent="Composition"]
+offset_left = 1020.0
+offset_top = 567.0
+offset_right = 1136.0
+offset_bottom = 614.0
+z_index = 5
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+text = "Atla"
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("chime")
+volume_db = -15.0
+pitch_scale = 1.12
+bus = &"SFX"
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("click")
+volume_db = -11.0
+bus = &"UI"
+
+[node name="Timeline" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/torch_gate.gd" id="gate"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="metal"]
+atlas = ExtResource("sheet")
+region = Rect2(650, 65, 64, 64)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(64,192)
+
+[node name="TorchGate" type="StaticBody2D"]
+script = ExtResource("gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("wall")
+
+[node name="Bars" type="Node2D" parent="."]
+
+[node name="Top" type="Sprite2D" parent="Bars"]
+position = Vector2(0,-64)
+texture = SubResource("metal")
+
+[node name="Center" type="Sprite2D" parent="Bars"]
+texture = SubResource("metal")
+
+[node name="Base" type="Sprite2D" parent="Bars"]
+position = Vector2(0,64)
+texture = SubResource("metal")
+

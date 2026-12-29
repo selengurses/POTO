@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cb4kb8up08cx5"]
+
+[ext_resource type="Script" uid="uid://cfq1ofsvmf314" path="res://rotating.gd" id="1_okrqc"]
+[ext_resource type="Texture2D" uid="uid://b5h5nd0avn76u" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="2_i1d23"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3i7x"]
+atlas = ExtResource("2_i1d23")
+region = Rect2(778.22974, 389.80255, 67.17706, 65.81995)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v3i7x"]
+
+[node name="Rotating" type="Area2D" unique_id=1656001554 groups=["Traps"]]
+script = ExtResource("1_okrqc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1663456519]
+texture = SubResource("AtlasTexture_v3i7x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1682011032]
+shape = SubResource("CircleShape2D_v3i7x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/breakable_block.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="sheet"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(64, 192)
+
+[sub_resource type="AtlasTexture" id="wood"]
+atlas = ExtResource("sheet")
+region = Rect2(585, 0, 64, 64)
+filter_clip = true
+
+[node name="BreakableBlock" type="StaticBody2D"]
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Barrier" type="Node2D" parent="."]
+
+[node name="Top" type="Sprite2D" parent="Barrier"]
+position = Vector2(0, -64)
+texture = SubResource("wood")
+
+[node name="Middle" type="Sprite2D" parent="Barrier"]
+texture = SubResource("wood")
+
+[node name="Bottom" type="Sprite2D" parent="Barrier"]
+position = Vector2(0, 64)
+texture = SubResource("wood")
+

@@ -1,0 +1,322 @@
+[gd_scene format=4 uid="uid://cg85tsx1ahgvy"]
+
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="2_lpo2y"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="3_nht2m"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="5_8107p"]
+[ext_resource type="Script" uid="uid://domyi75bwl5ad" path="res://Scripts/GameUI.gd" id="6_um0jo"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="7_ns8o6"]
+[ext_resource type="TileSet" uid="uid://txgs4rifekuk" path="res://new_tile_set.tres" id="8_20c78"]
+[ext_resource type="FontFile" uid="uid://dpo0oahgr7bj4" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="8_doswy"]
+[ext_resource type="PackedScene" uid="uid://c3np1vti8icmg" path="res://Scenes/Prefabs/Enemy.tscn" id="11_lvv4x"]
+[ext_resource type="PackedScene" path="res://extensions/bomb.tscn" id="bomb"]
+[ext_resource type="PackedScene" path="res://extensions/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="Script" uid="uid://dlsrb11rgmv50" path="res://Scripts/LevelFinishDoor.gd" id="finish"]
+[ext_resource type="SpriteFrames" uid="uid://d4lhy5v4210x3" path="res://extensions/snail.tres" id="ground_enemy"]
+[ext_resource type="Script" uid="uid://gunxtr1i5wlq" path="res://extensions/hud.gd" id="hud"]
+[ext_resource type="Script" uid="uid://d0237gpu6x0of" path="res://extensions/landscape.gd" id="land"]
+[ext_resource type="PackedScene" uid="uid://ctvmpjbtl6jlw" path="res://Scenes/Prefabs/key.tscn" id="level_key"]
+[ext_resource type="PackedScene" uid="uid://6ul5uprqyp0v" path="res://Scenes/Levels/Level_09.tscn" id="nine"]
+[ext_resource type="VideoStream" uid="uid://lmrys80bbvqp" path="res://Videos/level_09.ogv" id="outro"]
+[ext_resource type="PackedScene" path="res://extensions/spring.tscn" id="spring"]
+[ext_resource type="PackedScene" path="res://extensions/star.tscn" id="star"]
+[ext_resource type="PackedScene" uid="uid://cb4kb8up08cx5" path="res://Scenes/Prefabs/rotating.tscn" id="wheel"]
+[ext_resource type="Texture2D" uid="uid://b7ueklfmp2s0" path="res://Assets/Spritesheet/spritesheet-backgrounds-double.png" id="winter"]
+[ext_resource type="PackedScene" path="res://extensions/breakable_block.tscn" id="wood"]
+
+[sub_resource type="RectangleShape2D" id="finish_zone"]
+size = Vector2(48, 112)
+
+[sub_resource type="AtlasTexture" id="level_key_icon"]
+atlas = ExtResource("5_8107p")
+region = Rect2(520, 272, 48, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="clouds"]
+atlas = ExtResource("winter")
+region = Rect2(0, 48, 512, 288)
+filter_clip = true
+
+[sub_resource type="Shader" id="dunes"]
+code = "shader_type canvas_item;
+uniform vec4 tint : source_color;
+void fragment() {
+    if (min(COLOR.r, min(COLOR.g, COLOR.b)) > 0.985) {
+        discard;
+    }
+    COLOR.rgb = mix(COLOR.rgb, tint.rgb, tint.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="dust"]
+shader = SubResource("dunes")
+shader_parameter/tint = Color(0.68, 0.65, 0.87, 0.71)
+
+[sub_resource type="AtlasTexture" id="far_dunes"]
+atlas = ExtResource("winter")
+region = Rect2(1539, 638, 512, 288)
+filter_clip = true
+
+[sub_resource type="ShaderMaterial" id="sand"]
+shader = SubResource("dunes")
+shader_parameter/tint = Color(0.96, 0.72, 0.64, 0.35)
+
+[sub_resource type="AtlasTexture" id="cactus_dunes"]
+atlas = ExtResource("winter")
+region = Rect2(1539, 55, 512, 288)
+filter_clip = true
+
+[node name="Level_08" type="Node2D" unique_id=1741176911]
+
+[node name="Player" parent="." unique_id=1946678491 instance=ExtResource("2_lpo2y")]
+z_index = 1
+position = Vector2(156, 500)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1047775422]
+position = Vector2(12, -54)
+limit_left = 0
+limit_top = -510
+limit_right = 5504
+limit_bottom = 752
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Level" type="Node2D" parent="." unique_id=10820268]
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=1072311938]
+tile_map_data = PackedByteArray("AAAAAAkAAQAPAA8AAAAAAAoAAQAMAA8AAAAAAAsAAQAMAA8AAAAAAAwAAQAMAA8AAAABAAkAAQAPAA8AAAABAAoAAQAMAA8AAAABAAsAAQAMAA8AAAABAAwAAQAMAA8AAAACAAkAAQAPAA8AAAACAAoAAQAMAA8AAAACAAsAAQAMAA8AAAACAAwAAQAMAA8AAAADAAkAAQAPAA8AAAADAAoAAQAMAA8AAAADAAsAAQAMAA8AAAADAAwAAQAMAA8AAAAEAAkAAQAPAA8AAAAEAAoAAQAMAA8AAAAEAAsAAQAMAA8AAAAEAAwAAQAMAA8AAAAFAAkAAQAPAA8AAAAFAAoAAQAMAA8AAAAFAAsAAQAMAA8AAAAFAAwAAQAMAA8AAAAGAAkAAQAPAA8AAAAGAAoAAQAMAA8AAAAGAAsAAQAMAA8AAAAGAAwAAQAMAA8AAAAHAAkAAQAPAA8AAAAHAAoAAQAMAA8AAAAHAAsAAQAMAA8AAAAHAAwAAQAMAA8AAAAIAAkAAQAPAA8AAAAIAAoAAQAMAA8AAAAIAAsAAQAMAA8AAAAIAAwAAQAMAA8AAAAJAAkAAQAPAA8AAAAJAAoAAQAMAA8AAAAJAAsAAQAMAA8AAAAJAAwAAQAMAA8AAAAKAAkAAQAPAA8AAAAKAAoAAQAMAA8AAAAKAAsAAQAMAA8AAAAKAAwAAQAMAA8AAAALAAkAAQAPAA8AAAALAAoAAQAMAA8AAAALAAsAAQAMAA8AAAALAAwAAQAMAA8AAAAMAAkAAQAPAA8AAAAMAAoAAQAMAA8AAAAMAAsAAQAMAA8AAAAMAAwAAQAMAA8AAAANAAkAAQAPAA8AAAANAAoAAQAMAA8AAAANAAsAAQAMAA8AAAANAAwAAQAMAA8AAAAOAAkAAQAPAA8AAAAOAAoAAQAMAA8AAAAOAAsAAQAMAA8AAAAOAAwAAQAMAA8AAAAPAAkAAQAPAA8AAAAPAAoAAQAMAA8AAAAPAAsAAQAMAA8AAAAPAAwAAQAMAA8AAAAQAAkAAQAPAA8AAAAQAAoAAQAMAA8AAAAQAAsAAQAMAA8AAAAQAAwAAQAMAA8AAAARAAkAAQAPAA8AAAARAAoAAQAMAA8AAAARAAsAAQAMAA8AAAARAAwAAQAMAA8AAAASAAkAAQAPAA8AAAASAAoAAQAMAA8AAAASAAsAAQAMAA8AAAASAAwAAQAMAA8AAAATAAkAAQAPAA8AAAATAAoAAQAMAA8AAAATAAsAAQAMAA8AAAATAAwAAQAMAA8AAAAUAAYAAQAPAA8AAAAUAAcAAQAMAA8AAAAUAAgAAQAMAA8AAAAUAAkAAQAMAA8AAAAUAAoAAQAMAA8AAAAUAAsAAQAMAA8AAAAUAAwAAQAMAA8AAAAVAAYAAQAPAA8AAAAVAAcAAQAMAA8AAAAVAAgAAQAMAA8AAAAVAAkAAQAMAA8AAAAVAAoAAQAMAA8AAAAVAAsAAQAMAA8AAAAVAAwAAQAMAA8AAAAWAAYAAQAPAA8AAAAWAAcAAQAMAA8AAAAWAAgAAQAMAA8AAAAWAAkAAQAMAA8AAAAWAAoAAQAMAA8AAAAWAAsAAQAMAA8AAAAWAAwAAQAMAA8AAAAXAAYAAQAPAA8AAAAXAAcAAQAMAA8AAAAXAAgAAQAMAA8AAAAXAAkAAQAMAA8AAAAXAAoAAQAMAA8AAAAXAAsAAQAMAA8AAAAXAAwAAQAMAA8AAAAYAAYAAQAPAA8AAAAYAAcAAQAMAA8AAAAYAAgAAQAMAA8AAAAYAAkAAQAMAA8AAAAYAAoAAQAMAA8AAAAYAAsAAQAMAA8AAAAYAAwAAQAMAA8AAAAZAAYAAQAPAA8AAAAZAAcAAQAMAA8AAAAZAAgAAQAMAA8AAAAZAAkAAQAMAA8AAAAZAAoAAQAMAA8AAAAZAAsAAQAMAA8AAAAZAAwAAQAMAA8AAAAaAAYAAQAPAA8AAAAaAAcAAQAMAA8AAAAaAAgAAQAMAA8AAAAaAAkAAQAMAA8AAAAaAAoAAQAMAA8AAAAaAAsAAQAMAA8AAAAaAAwAAQAMAA8AAAAbAAYAAQAPAA8AAAAbAAcAAQAMAA8AAAAbAAgAAQAMAA8AAAAbAAkAAQAMAA8AAAAbAAoAAQAMAA8AAAAbAAsAAQAMAA8AAAAbAAwAAQAMAA8AAAAcAAYAAQAPAA8AAAAcAAcAAQAMAA8AAAAcAAgAAQAMAA8AAAAcAAkAAQAMAA8AAAAcAAoAAQAMAA8AAAAcAAsAAQAMAA8AAAAcAAwAAQAMAA8AAAAdAAYAAQAPAA8AAAAdAAcAAQAMAA8AAAAdAAgAAQAMAA8AAAAdAAkAAQAMAA8AAAAdAAoAAQAMAA8AAAAdAAsAAQAMAA8AAAAdAAwAAQAMAA8AAAAeAAYAAQAPAA8AAAAeAAcAAQAMAA8AAAAeAAgAAQAMAA8AAAAeAAkAAQAMAA8AAAAeAAoAAQAMAA8AAAAeAAsAAQAMAA8AAAAeAAwAAQAMAA8AAAAfAAYAAQAPAA8AAAAfAAcAAQAMAA8AAAAfAAgAAQAMAA8AAAAfAAkAAQAMAA8AAAAfAAoAAQAMAA8AAAAfAAsAAQAMAA8AAAAfAAwAAQAMAA8AAAAgAAYAAQAPAA8AAAAgAAcAAQAMAA8AAAAgAAgAAQAMAA8AAAAgAAkAAQAMAA8AAAAgAAoAAQAMAA8AAAAgAAsAAQAMAA8AAAAgAAwAAQAMAA8AAAAhAAcAAQAPAA8AAAAhAAgAAQAMAA8AAAAhAAkAAQAMAA8AAAAhAAoAAQAMAA8AAAAhAAsAAQAMAA8AAAAhAAwAAQAMAA8AAAAiAAcAAQAPAA8AAAAiAAgAAQAMAA8AAAAiAAkAAQAMAA8AAAAiAAoAAQAMAA8AAAAiAAsAAQAMAA8AAAAiAAwAAQAMAA8AAAAjAAcAAQAPAA8AAAAjAAgAAQAMAA8AAAAjAAkAAQAMAA8AAAAjAAoAAQAMAA8AAAAjAAsAAQAMAA8AAAAjAAwAAQAMAA8AAAAkAAcAAQAPAA8AAAAkAAgAAQAMAA8AAAAkAAkAAQAMAA8AAAAkAAoAAQAMAA8AAAAkAAsAAQAMAA8AAAAkAAwAAQAMAA8AAAAlAAcAAQAPAA8AAAAlAAgAAQAMAA8AAAAlAAkAAQAMAA8AAAAlAAoAAQAMAA8AAAAlAAsAAQAMAA8AAAAlAAwAAQAMAA8AAAAmAAcAAQAPAA8AAAAmAAgAAQAMAA8AAAAmAAkAAQAMAA8AAAAmAAoAAQAMAA8AAAAmAAsAAQAMAA8AAAAmAAwAAQAMAA8AAAAnAAcAAQAPAA8AAAAnAAgAAQAMAA8AAAAnAAkAAQAMAA8AAAAnAAoAAQAMAA8AAAAnAAsAAQAMAA8AAAAnAAwAAQAMAA8AAAAoAAcAAQAPAA8AAAAoAAgAAQAMAA8AAAAoAAkAAQAMAA8AAAAoAAoAAQAMAA8AAAAoAAsAAQAMAA8AAAAoAAwAAQAMAA8AAAApAAcAAQAPAA8AAAApAAgAAQAMAA8AAAApAAkAAQAMAA8AAAApAAoAAQAMAA8AAAApAAsAAQAMAA8AAAApAAwAAQAMAA8AAAAqAAcAAQAPAA8AAAAqAAgAAQAMAA8AAAAqAAkAAQAMAA8AAAAqAAoAAQAMAA8AAAAqAAsAAQAMAA8AAAAqAAwAAQAMAA8AAAArAAcAAQAPAA8AAAArAAgAAQAMAA8AAAArAAkAAQAMAA8AAAArAAoAAQAMAA8AAAArAAsAAQAMAA8AAAArAAwAAQAMAA8AAAAsAAcAAQAPAA8AAAAsAAgAAQAMAA8AAAAsAAkAAQAMAA8AAAAsAAoAAQAMAA8AAAAsAAsAAQAMAA8AAAAsAAwAAQAMAA8AAAAtAAcAAQAPAA8AAAAtAAgAAQAMAA8AAAAtAAkAAQAMAA8AAAAtAAoAAQAMAA8AAAAtAAsAAQAMAA8AAAAtAAwAAQAMAA8AAAAuAAcAAQAPAA8AAAAuAAgAAQAMAA8AAAAuAAkAAQAMAA8AAAAuAAoAAQAMAA8AAAAuAAsAAQAMAA8AAAAuAAwAAQAMAA8AAAAvAAcAAQAPAA8AAAAvAAgAAQAMAA8AAAAvAAkAAQAMAA8AAAAvAAoAAQAMAA8AAAAvAAsAAQAMAA8AAAAvAAwAAQAMAA8AAAAwAAcAAQAPAA8AAAAwAAgAAQAMAA8AAAAwAAkAAQAMAA8AAAAwAAoAAQAMAA8AAAAwAAsAAQAMAA8AAAAwAAwAAQAMAA8AAAAxAAcAAQAPAA8AAAAxAAgAAQAMAA8AAAAxAAkAAQAMAA8AAAAxAAoAAQAMAA8AAAAxAAsAAQAMAA8AAAAxAAwAAQAMAA8AAAAyAAcAAQAPAA8AAAAyAAgAAQAMAA8AAAAyAAkAAQAMAA8AAAAyAAoAAQAMAA8AAAAyAAsAAQAMAA8AAAAyAAwAAQAMAA8AAAAzAAcAAQAPAA8AAAAzAAgAAQAMAA8AAAAzAAkAAQAMAA8AAAAzAAoAAQAMAA8AAAAzAAsAAQAMAA8AAAAzAAwAAQAMAA8AAAA0AAcAAQAPAA8AAAA0AAgAAQAMAA8AAAA0AAkAAQAMAA8AAAA0AAoAAQAMAA8AAAA0AAsAAQAMAA8AAAA0AAwAAQAMAA8AAAA1AAcAAQAPAA8AAAA1AAgAAQAMAA8AAAA1AAkAAQAMAA8AAAA1AAoAAQAMAA8AAAA1AAsAAQAMAA8AAAA1AAwAAQAMAA8AAAA2AAQAAQAPAA8AAAA2AAUAAQAMAA8AAAA2AAYAAQAMAA8AAAA2AAcAAQAMAA8AAAA2AAgAAQAMAA8AAAA2AAkAAQAMAA8AAAA2AAoAAQAMAA8AAAA2AAsAAQAMAA8AAAA2AAwAAQAMAA8AAAA3AAQAAQAPAA8AAAA3AAUAAQAMAA8AAAA3AAYAAQAMAA8AAAA3AAcAAQAMAA8AAAA3AAgAAQAMAA8AAAA3AAkAAQAMAA8AAAA3AAoAAQAMAA8AAAA3AAsAAQAMAA8AAAA3AAwAAQAMAA8AAAA4AAQAAQAPAA8AAAA4AAUAAQAMAA8AAAA4AAYAAQAMAA8AAAA4AAcAAQAMAA8AAAA4AAgAAQAMAA8AAAA4AAkAAQAMAA8AAAA4AAoAAQAMAA8AAAA4AAsAAQAMAA8AAAA4AAwAAQAMAA8AAAA5AAQAAQAPAA8AAAA5AAUAAQAMAA8AAAA5AAYAAQAMAA8AAAA5AAcAAQAMAA8AAAA5AAgAAQAMAA8AAAA5AAkAAQAMAA8AAAA5AAoAAQAMAA8AAAA5AAsAAQAMAA8AAAA5AAwAAQAMAA8AAAA6AAQAAQAPAA8AAAA6AAUAAQAMAA8AAAA6AAYAAQAMAA8AAAA6AAcAAQAMAA8AAAA6AAgAAQAMAA8AAAA6AAkAAQAMAA8AAAA6AAoAAQAMAA8AAAA6AAsAAQAMAA8AAAA6AAwAAQAMAA8AAAA7AAQAAQAPAA8AAAA7AAUAAQAMAA8AAAA7AAYAAQAMAA8AAAA7AAcAAQAMAA8AAAA7AAgAAQAMAA8AAAA7AAkAAQAMAA8AAAA7AAoAAQAMAA8AAAA7AAsAAQAMAA8AAAA7AAwAAQAMAA8AAAA8AAQAAQAPAA8AAAA8AAUAAQAMAA8AAAA8AAYAAQAMAA8AAAA8AAcAAQAMAA8AAAA8AAgAAQAMAA8AAAA8AAkAAQAMAA8AAAA8AAoAAQAMAA8AAAA8AAsAAQAMAA8AAAA8AAwAAQAMAA8AAAA9AAQAAQAPAA8AAAA9AAUAAQAMAA8AAAA9AAYAAQAMAA8AAAA9AAcAAQAMAA8AAAA9AAgAAQAMAA8AAAA9AAkAAQAMAA8AAAA9AAoAAQAMAA8AAAA9AAsAAQAMAA8AAAA9AAwAAQAMAA8AAAA+AAQAAQAPAA8AAAA+AAUAAQAMAA8AAAA+AAYAAQAMAA8AAAA+AAcAAQAMAA8AAAA+AAgAAQAMAA8AAAA+AAkAAQAMAA8AAAA+AAoAAQAMAA8AAAA+AAsAAQAMAA8AAAA+AAwAAQAMAA8AAAA/AAQAAQAPAA8AAAA/AAUAAQAMAA8AAAA/AAYAAQAMAA8AAAA/AAcAAQAMAA8AAAA/AAgAAQAMAA8AAAA/AAkAAQAMAA8AAAA/AAoAAQAMAA8AAAA/AAsAAQAMAA8AAAA/AAwAAQAMAA8AAABAAAQAAQAPAA8AAABAAAUAAQAMAA8AAABAAAYAAQAMAA8AAABAAAcAAQAMAA8AAABAAAgAAQAMAA8AAABAAAkAAQAMAA8AAABAAAoAAQAMAA8AAABAAAsAAQAMAA8AAABAAAwAAQAMAA8AAABBAAQAAQAPAA8AAABBAAUAAQAMAA8AAABBAAYAAQAMAA8AAABBAAcAAQAMAA8AAABBAAgAAQAMAA8AAABBAAkAAQAMAA8AAABBAAoAAQAMAA8AAABBAAsAAQAMAA8AAABBAAwAAQAMAA8AAABCAAQAAQAPAA8AAABCAAUAAQAMAA8AAABCAAYAAQAMAA8AAABCAAcAAQAMAA8AAABCAAgAAQAMAA8AAABCAAkAAQAMAA8AAABCAAoAAQAMAA8AAABCAAsAAQAMAA8AAABCAAwAAQAMAA8AAABDAAQAAQAPAA8AAABDAAUAAQAMAA8AAABDAAYAAQAMAA8AAABDAAcAAQAMAA8AAABDAAgAAQAMAA8AAABDAAkAAQAMAA8AAABDAAoAAQAMAA8AAABDAAsAAQAMAA8AAABDAAwAAQAMAA8AAABEAAQAAQAPAA8AAABEAAUAAQAMAA8AAABEAAYAAQAMAA8AAABEAAcAAQAMAA8AAABEAAgAAQAMAA8AAABEAAkAAQAMAA8AAABEAAoAAQAMAA8AAABEAAsAAQAMAA8AAABEAAwAAQAMAA8AAABFAAQAAQAPAA8AAABFAAUAAQAMAA8AAABFAAYAAQAMAA8AAABFAAcAAQAMAA8AAABFAAgAAQAMAA8AAABFAAkAAQAMAA8AAABFAAoAAQAMAA8AAABFAAsAAQAMAA8AAABFAAwAAQAMAA8AAABGAAQAAQAPAA8AAABGAAUAAQAMAA8AAABGAAYAAQAMAA8AAABGAAcAAQAMAA8AAABGAAgAAQAMAA8AAABGAAkAAQAMAA8AAABGAAoAAQAMAA8AAABGAAsAAQAMAA8AAABGAAwAAQAMAA8AAABHAAQAAQAPAA8AAABHAAUAAQAMAA8AAABHAAYAAQAMAA8AAABHAAcAAQAMAA8AAABHAAgAAQAMAA8AAABHAAkAAQAMAA8AAABHAAoAAQAMAA8AAABHAAsAAQAMAA8AAABHAAwAAQAMAA8AAABIAAUAAQAPAA8AAABIAAYAAQAMAA8AAABIAAcAAQAMAA8AAABIAAgAAQAMAA8AAABIAAkAAQAMAA8AAABIAAoAAQAMAA8AAABIAAsAAQAMAA8AAABIAAwAAQAMAA8AAABJAAUAAQAPAA8AAABJAAYAAQAMAA8AAABJAAcAAQAMAA8AAABJAAgAAQAMAA8AAABJAAkAAQAMAA8AAABJAAoAAQAMAA8AAABJAAsAAQAMAA8AAABJAAwAAQAMAA8AAABKAAUAAQAPAA8AAABKAAYAAQAMAA8AAABKAAcAAQAMAA8AAABKAAgAAQAMAA8AAABKAAkAAQAMAA8AAABKAAoAAQAMAA8AAABKAAsAAQAMAA8AAABKAAwAAQAMAA8AAABLAAUAAQAPAA8AAABLAAYAAQAMAA8AAABLAAcAAQAMAA8AAABLAAgAAQAMAA8AAABLAAkAAQAMAA8AAABLAAoAAQAMAA8AAABLAAsAAQAMAA8AAABLAAwAAQAMAA8AAABMAAUAAQAPAA8AAABMAAYAAQAMAA8AAABMAAcAAQAMAA8AAABMAAgAAQAMAA8AAABMAAkAAQAMAA8AAABMAAoAAQAMAA8AAABMAAsAAQAMAA8AAABMAAwAAQAMAA8AAABNAAUAAQAPAA8AAABNAAYAAQAMAA8AAABNAAcAAQAMAA8AAABNAAgAAQAMAA8AAABNAAkAAQAMAA8AAABNAAoAAQAMAA8AAABNAAsAAQAMAA8AAABNAAwAAQAMAA8AAABOAAUAAQAPAA8AAABOAAYAAQAMAA8AAABOAAcAAQAMAA8AAABOAAgAAQAMAA8AAABOAAkAAQAMAA8AAABOAAoAAQAMAA8AAABOAAsAAQAMAA8AAABOAAwAAQAMAA8AAABPAAUAAQAPAA8AAABPAAYAAQAMAA8AAABPAAcAAQAMAA8AAABPAAgAAQAMAA8AAABPAAkAAQAMAA8AAABPAAoAAQAMAA8AAABPAAsAAQAMAA8AAABPAAwAAQAMAA8AAABQAAQAAQAPAA8AAABQAAUAAQAMAA8AAABQAAYAAQAMAA8AAABQAAcAAQAMAA8AAABQAAgAAQAMAA8AAABQAAkAAQAMAA8AAABQAAoAAQAMAA8AAABQAAsAAQAMAA8AAABQAAwAAQAMAA8AAABRAAQAAQAPAA8AAABRAAUAAQAMAA8AAABRAAYAAQAMAA8AAABRAAcAAQAMAA8AAABRAAgAAQAMAA8AAABRAAkAAQAMAA8AAABRAAoAAQAMAA8AAABRAAsAAQAMAA8AAABRAAwAAQAMAA8AAABSAAQAAQAPAA8AAABSAAUAAQAMAA8AAABSAAYAAQAMAA8AAABSAAcAAQAMAA8AAABSAAgAAQAMAA8AAABSAAkAAQAMAA8AAABSAAoAAQAMAA8AAABSAAsAAQAMAA8AAABSAAwAAQAMAA8AAABTAAQAAQAPAA8AAABTAAUAAQAMAA8AAABTAAYAAQAMAA8AAABTAAcAAQAMAA8AAABTAAgAAQAMAA8AAABTAAkAAQAMAA8AAABTAAoAAQAMAA8AAABTAAsAAQAMAA8AAABTAAwAAQAMAA8AAABUAAQAAQAPAA8AAABUAAUAAQAMAA8AAABUAAYAAQAMAA8AAABUAAcAAQAMAA8AAABUAAgAAQAMAA8AAABUAAkAAQAMAA8AAABUAAoAAQAMAA8AAABUAAsAAQAMAA8AAABUAAwAAQAMAA8AAABVAAQAAQAPAA8AAABVAAUAAQAMAA8AAABVAAYAAQAMAA8AAABVAAcAAQAMAA8AAABVAAgAAQAMAA8AAABVAAkAAQAMAA8AAABVAAoAAQAMAA8AAABVAAsAAQAMAA8AAABVAAwAAQAMAA8AAAA+AAEAAQAPAA8AAAA/AAEAAQAPAA8AAABAAAEAAQAPAA8AAABBAAEAAQAPAA8AAABCAAEAAQAPAA8AAAD///j/AQAMAA8AAABWAPj/AQAMAA8AAAD///n/AQAMAA8AAABWAPn/AQAMAA8AAAD///r/AQAMAA8AAABWAPr/AQAMAA8AAAD///v/AQAMAA8AAABWAPv/AQAMAA8AAAD///z/AQAMAA8AAABWAPz/AQAMAA8AAAD///3/AQAMAA8AAABWAP3/AQAMAA8AAAD///7/AQAMAA8AAABWAP7/AQAMAA8AAAD/////AQAMAA8AAABWAP//AQAMAA8AAAD//wAAAQAMAA8AAABWAAAAAQAMAA8AAAD//wEAAQAMAA8AAABWAAEAAQAMAA8AAABWAAIAAQAMAA8AAAD//wMAAQAMAA8AAABWAAMAAQAMAA8AAAD//wQAAQAMAA8AAABWAAQAAQAMAA8AAAD//wUAAQAMAA8AAABWAAUAAQAMAA8AAAD//wYAAQAMAA8AAABWAAYAAQAMAA8AAAD//wcAAQAMAA8AAABWAAcAAQAMAA8AAAD//wgAAQAMAA8AAABWAAgAAQAMAA8AAAD//wkAAQAMAA8AAABWAAkAAQAMAA8AAAD//woAAQAMAA8AAABWAAoAAQAMAA8AAAD//wsAAQAMAA8AAABWAAsAAQAMAA8AAAD//wwAAQAMAA8AAABWAAwAAQAMAA8AAAD//wIAAQAMAA8AAAA=")
+tile_set = ExtResource("8_20c78")
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=1940924484 groups=["Traps"]]
+tile_map_data = PackedByteArray("AAAZAAUAAQAAAAcAAABLAAQAAQAAAAcAAAA=")
+tile_set = ExtResource("8_20c78")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=1596754881]
+unique_name_in_owner = true
+position = Vector2(156, 500)
+
+[node name="Bomb1" parent="Level" unique_id=1767997404 instance=ExtResource("bomb")]
+position = Vector2(864, 544)
+
+[node name="Wall1" parent="Level" unique_id=368545125 instance=ExtResource("wood")]
+position = Vector2(928, 480)
+
+[node name="Bomb2" parent="Level" unique_id=466372897 instance=ExtResource("bomb")]
+position = Vector2(3104, 416)
+
+[node name="Wall2" parent="Level" unique_id=2096718121 instance=ExtResource("wood")]
+position = Vector2(3168, 352)
+
+[node name="Spring1" parent="Level" unique_id=973539199 instance=ExtResource("spring")]
+position = Vector2(1120, 576)
+
+[node name="Spring2" parent="Level" unique_id=2075313012 instance=ExtResource("spring")]
+position = Vector2(3296, 448)
+
+[node name="Spring3" parent="Level" unique_id=185359153 instance=ExtResource("spring")]
+position = Vector2(3808, 256)
+
+[node name="Checkpoint" parent="Level" unique_id=972582723 instance=ExtResource("checkpoint")]
+position = Vector2(2720, 448)
+broken_pairs = Dictionary[NodePath, NodePath]({
+NodePath("Level/Wall1"): NodePath("Level/Bomb1"),
+NodePath("Level/Wall2"): NodePath("Level/Bomb2")
+})
+
+[node name="Enemy" parent="Level" unique_id=2024266836 instance=ExtResource("11_lvv4x")]
+position = Vector2(1980, 380)
+start_direction = -1
+patrol_distance = 35.0
+
+[node name="AnimatedSprite2D" parent="Level/Enemy" index="0" unique_id=292875982]
+position = Vector2(0, -38.92)
+scale = Vector2(-0.81, 0.81)
+sprite_frames = ExtResource("ground_enemy")
+
+[node name="Enemy2" parent="Level" unique_id=1120353921 instance=ExtResource("11_lvv4x")]
+position = Vector2(4470, 252)
+start_direction = -1
+patrol_distance = 33.0
+
+[node name="AnimatedSprite2D" parent="Level/Enemy2" index="0" unique_id=292875982]
+position = Vector2(0, -38.92)
+scale = Vector2(-0.81, 0.81)
+sprite_frames = ExtResource("ground_enemy")
+
+[node name="Rotating1" parent="Level" unique_id=102309471 instance=ExtResource("wheel")]
+position = Vector2(562, 548)
+
+[node name="Rotating2" parent="Level" unique_id=1302562673 instance=ExtResource("wheel")]
+position = Vector2(2205, 418)
+
+[node name="Rotating3" parent="Level" unique_id=836053233 instance=ExtResource("wheel")]
+position = Vector2(4032, 36)
+
+[node name="Coins" type="Node2D" parent="." unique_id=1291108261]
+
+[node name="key" parent="Coins" unique_id=700949732 instance=ExtResource("level_key")]
+position = Vector2(2515, 345)
+is_key = true
+
+[node name="Sprite2D" parent="Coins/key" index="0" unique_id=2098246619]
+region_rect = Rect2(520, 272, 48, 32)
+
+[node name="Coin1" parent="Coins" unique_id=1793008495 instance=ExtResource("3_nht2m")]
+position = Vector2(352, 534)
+
+[node name="Coin2" parent="Coins" unique_id=22747789 instance=ExtResource("3_nht2m")]
+position = Vector2(1410, 342)
+
+[node name="Coin3" parent="Coins" unique_id=383936764 instance=ExtResource("3_nht2m")]
+position = Vector2(2420, 406)
+
+[node name="Coin4" parent="Coins" unique_id=812962570 instance=ExtResource("3_nht2m")]
+position = Vector2(2940, 406)
+
+[node name="Coin5" parent="Coins" unique_id=753152817 instance=ExtResource("3_nht2m")]
+position = Vector2(3690, 215)
+
+[node name="Coin6" parent="Coins" unique_id=2120905815 instance=ExtResource("3_nht2m")]
+position = Vector2(5010, 278)
+
+[node name="DiscoveryStar" parent="." unique_id=2074939428 instance=ExtResource("star")]
+position = Vector2(4160, 23)
+star_id = 8
+
+[node name="DiscoveryStar15" parent="." unique_id=1831564081 instance=ExtResource("star")]
+position = Vector2(640, 440)
+star_id = 15
+
+[node name="DiscoveryStar16" parent="." unique_id=233915776 instance=ExtResource("star")]
+position = Vector2(2230, 322)
+star_id = 16
+
+[node name="LevelFinishDoor" type="Area2D" parent="." unique_id=1962317841]
+position = Vector2(5400, 192)
+collision_layer = 0
+script = ExtResource("finish")
+next_scene = ExtResource("nine")
+ending_video = ExtResource("outro")
+
+[node name="Door" type="Sprite2D" parent="LevelFinishDoor" unique_id=1382127072]
+texture = ExtResource("5_8107p")
+region_enabled = true
+region_rect = Rect2(448, 320, 64, 128)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelFinishDoor" unique_id=71150017]
+shape = SubResource("finish_zone")
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=258236713]
+
+[node name="GameUI" type="Control" parent="UserInterface" unique_id=1074377093]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_um0jo")
+
+[node name="Score" type="Control" parent="UserInterface/GameUI" unique_id=1102661587]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score" unique_id=616050195]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 116.0
+offset_bottom = 116.0
+texture = ExtResource("7_ns8o6")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score" unique_id=1914250109]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="KeyCounter" type="Control" parent="UserInterface/GameUI" unique_id=540769736]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 140.0
+offset_right = 180.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/KeyCounter" unique_id=1909478824]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 24.0
+offset_right = 113.0
+offset_bottom = 124.0
+texture = SubResource("level_key_icon")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/KeyCounter" unique_id=60018711]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+text = "0/1"
+
+[node name="Progress" type="Control" parent="UserInterface" unique_id=1608806601]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("hud")
+level = 8
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1608662016]
+z_index = -10
+scroll_scale = Vector2(0.05, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="Clouds" unique_id=95797009]
+texture_filter = 1
+texture = SubResource("clouds")
+centered = false
+
+[node name="FarDunes" type="Parallax2D" parent="." unique_id=210393804]
+z_index = -9
+scroll_scale = Vector2(0.16, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="FarDunes" unique_id=1111828697]
+texture_filter = 1
+material = SubResource("dust")
+texture = SubResource("far_dunes")
+centered = false
+
+[node name="MushroomHills" type="Parallax2D" parent="." unique_id=555441250]
+z_index = -8
+scroll_scale = Vector2(0.34, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="MushroomHills" unique_id=1262926440]
+texture_filter = 1
+material = SubResource("sand")
+texture = SubResource("cactus_dunes")
+centered = false
+
+[connection signal="exploded" from="Level/Bomb1" to="Level/Wall1" method="shatter"]
+[connection signal="exploded" from="Level/Bomb2" to="Level/Wall2" method="shatter"]
+[connection signal="body_entered" from="LevelFinishDoor" to="LevelFinishDoor" method="_on_body_entered"]
+
+[editable path="Level/Enemy"]
+[editable path="Level/Enemy2"]
+[editable path="Coins/key"]

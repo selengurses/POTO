@@ -1,0 +1,354 @@
+[gd_scene format=4 uid="uid://cbcqmoo7ya17t"]
+
+[ext_resource type="PackedScene" uid="uid://cyti38f0lagf2" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="1_es7ky"]
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="2_lpo2y"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="3_nht2m"]
+[ext_resource type="PackedScene" uid="uid://ctvmpjbtl6jlw" path="res://Scenes/Prefabs/key.tscn" id="5_82bm0"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="5_8107p"]
+[ext_resource type="Script" uid="uid://domyi75bwl5ad" path="res://Scripts/GameUI.gd" id="6_um0jo"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="7_ns8o6"]
+[ext_resource type="TileSet" uid="uid://txgs4rifekuk" path="res://new_tile_set.tres" id="8_20c78"]
+[ext_resource type="FontFile" uid="uid://dpo0oahgr7bj4" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="8_doswy"]
+[ext_resource type="PackedScene" uid="uid://c3np1vti8icmg" path="res://Scenes/Prefabs/Enemy.tscn" id="11_lvv4x"]
+[ext_resource type="PackedScene" path="res://extensions/bomb.tscn" id="bomb"]
+[ext_resource type="PackedScene" path="res://extensions/breakable_block.tscn" id="breakable_block"]
+[ext_resource type="SpriteFrames" uid="uid://d4lhy5v4210x3" path="res://extensions/snail.tres" id="ground_enemy"]
+[ext_resource type="Script" uid="uid://gunxtr1i5wlq" path="res://extensions/hud.gd" id="hud"]
+[ext_resource type="Script" uid="uid://d0237gpu6x0of" path="res://extensions/landscape.gd" id="land"]
+[ext_resource type="Script" uid="uid://db65uqf25vdut" path="res://extensions/final_lock.gd" id="lock"]
+[ext_resource type="PackedScene" uid="uid://d3ge3ce23tsv8" path="res://Scenes/Levels/Level_07.tscn" id="seven"]
+[ext_resource type="PackedScene" path="res://extensions/star.tscn" id="star"]
+[ext_resource type="PackedScene" path="res://extensions/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://extensions/torch_gate.tscn" id="torch_gate"]
+[ext_resource type="VideoStream" uid="uid://dqf1l1dbsmyxu" path="res://Videos/level_07.ogv" id="video"]
+[ext_resource type="PackedScene" uid="uid://cb4kb8up08cx5" path="res://Scenes/Prefabs/rotating.tscn" id="wheel"]
+[ext_resource type="Texture2D" uid="uid://b7ueklfmp2s0" path="res://Assets/Spritesheet/spritesheet-backgrounds-double.png" id="winter"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cagf"]
+atlas = ExtResource("5_8107p")
+region = Rect2(512, 320, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82bm0"]
+atlas = ExtResource("5_8107p")
+region = Rect2(584, 272, 48, 32)
+
+[sub_resource type="Shader" id="winter_sky"]
+code = "shader_type canvas_item;
+varying float height_ratio;
+void vertex() {
+    height_ratio = VERTEX.y / 288.0;
+}
+void fragment() {
+    vec3 sky = mix(vec3(0.68, 0.80, 0.95), vec3(0.95, 0.91, 0.98), smoothstep(0.0, 0.86, height_ratio));
+    COLOR.rgb = mix(COLOR.rgb, sky, 0.72);
+}"
+
+[sub_resource type="ShaderMaterial" id="winter_sky_material"]
+shader = SubResource("winter_sky")
+
+[sub_resource type="AtlasTexture" id="sky0"]
+atlas = ExtResource("winter")
+region = Rect2(0, 104, 512, 288)
+filter_clip = true
+
+[sub_resource type="Shader" id="white_mask"]
+code = "shader_type canvas_item;
+uniform vec4 tint : source_color;
+void fragment() {
+    if (min(COLOR.r, min(COLOR.g, COLOR.b)) > 0.99) {
+        discard;
+    }
+    COLOR.rgb = mix(COLOR.rgb, tint.rgb, tint.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="far_snow"]
+shader = SubResource("white_mask")
+shader_parameter/tint = Color(0.75, 0.71, 0.87, 0.68)
+
+[sub_resource type="AtlasTexture" id="sky1"]
+atlas = ExtResource("winter")
+region = Rect2(1026, 670, 512, 288)
+filter_clip = true
+
+[sub_resource type="ShaderMaterial" id="near_snow"]
+shader = SubResource("white_mask")
+shader_parameter/tint = Color(0.65, 0.8, 0.94, 0.64)
+
+[sub_resource type="AtlasTexture" id="sky2"]
+atlas = ExtResource("winter")
+region = Rect2(0, 1124, 512, 288)
+filter_clip = true
+
+[node name="Level_06" type="Node2D" unique_id=875038853]
+
+[node name="LevelFinishDoor" parent="." unique_id=330279395 instance=ExtResource("1_es7ky")]
+position = Vector2(3664, 400)
+script = ExtResource("lock")
+next_scene = ExtResource("seven")
+ending_video = ExtResource("video")
+
+[node name="Sprite2D" parent="LevelFinishDoor" index="0" unique_id=1888693934]
+position = Vector2(0, -16)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_3cagf")
+
+[node name="Player" parent="." unique_id=1082809610 instance=ExtResource("2_lpo2y")]
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1180467700]
+position = Vector2(16, 36)
+limit_left = 0
+limit_right = 3776
+limit_bottom = 705
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="." unique_id=944119939]
+
+[node name="Coin1" parent="Coins" unique_id=1385003231 instance=ExtResource("3_nht2m")]
+position = Vector2(288, 407)
+
+[node name="Coin2" parent="Coins" unique_id=2050945190 instance=ExtResource("3_nht2m")]
+position = Vector2(1190, 342)
+
+[node name="Coin3" parent="Coins" unique_id=377021005 instance=ExtResource("3_nht2m")]
+position = Vector2(2096, 407)
+
+[node name="Coin4" parent="Coins" unique_id=1845227687 instance=ExtResource("3_nht2m")]
+position = Vector2(2561, 409)
+
+[node name="Coin5" parent="Coins" unique_id=1384525029 instance=ExtResource("3_nht2m")]
+position = Vector2(3010, 407)
+
+[node name="key" parent="Coins" unique_id=1012794481 instance=ExtResource("5_82bm0")]
+position = Vector2(2370, 302)
+is_key = true
+
+[node name="Sprite2D" parent="Coins/key" index="0" unique_id=2098246619]
+region_rect = Rect2(584, 272, 48, 32)
+
+[node name="Level" type="Node2D" parent="." unique_id=187198806]
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=1135950659 groups=["Traps"]]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAkAAcAAQAAAAcAAAAlAAcAAQAAAAcAAAA=")
+tile_set = ExtResource("8_20c78")
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=711520960]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAcAAQAFAA4AAAAAAAgAAQACAA4AAAAAAAkAAQACAA4AAAAAAAoAAQACAA4AAAABAAcAAQAFAA4AAAABAAgAAQACAA4AAAABAAkAAQACAA4AAAABAAoAAQACAA4AAAACAAcAAQAFAA4AAAACAAgAAQACAA4AAAACAAkAAQACAA4AAAACAAoAAQACAA4AAAADAAcAAQAFAA4AAAADAAgAAQACAA4AAAADAAkAAQACAA4AAAADAAoAAQACAA4AAAAEAAcAAQAFAA4AAAAEAAgAAQACAA4AAAAEAAkAAQACAA4AAAAEAAoAAQACAA4AAAAFAAcAAQAFAA4AAAAFAAgAAQACAA4AAAAFAAkAAQACAA4AAAAFAAoAAQACAA4AAAAGAAcAAQAFAA4AAAAGAAgAAQACAA4AAAAGAAkAAQACAA4AAAAGAAoAAQACAA4AAAAHAAcAAQAFAA4AAAAHAAgAAQACAA4AAAAHAAkAAQACAA4AAAAHAAoAAQACAA4AAAAIAAcAAQAFAA4AAAAIAAgAAQACAA4AAAAIAAkAAQACAA4AAAAIAAoAAQACAA4AAAAJAAcAAQAFAA4AAAAJAAgAAQACAA4AAAAJAAkAAQACAA4AAAAJAAoAAQACAA4AAAAKAAcAAQAFAA4AAAAKAAgAAQACAA4AAAAKAAkAAQACAA4AAAAKAAoAAQACAA4AAAALAAcAAQAFAA4AAAALAAgAAQACAA4AAAALAAkAAQACAA4AAAALAAoAAQACAA4AAAAMAAcAAQAFAA4AAAAMAAgAAQACAA4AAAAMAAkAAQACAA4AAAAMAAoAAQACAA4AAAANAAcAAQAFAA4AAAANAAgAAQACAA4AAAANAAkAAQACAA4AAAANAAoAAQACAA4AAAAOAAcAAQAFAA4AAAAOAAgAAQACAA4AAAAOAAkAAQACAA4AAAAOAAoAAQACAA4AAAAPAAcAAQAFAA4AAAAPAAgAAQACAA4AAAAPAAkAAQACAA4AAAAPAAoAAQACAA4AAAAQAAYAAQAGAA4AAAAQAAcAAQACAA4AAAAQAAgAAQACAA4AAAAQAAkAAQACAA4AAAAQAAoAAQACAA4AAAARAAYAAQAFAA4AAAARAAcAAQACAA4AAAARAAgAAQACAA4AAAARAAkAAQACAA4AAAARAAoAAQACAA4AAAASAAYAAQAFAA4AAAASAAcAAQACAA4AAAASAAgAAQACAA4AAAASAAkAAQACAA4AAAASAAoAAQACAA4AAAATAAYAAQAFAA4AAAATAAcAAQACAA4AAAATAAgAAQACAA4AAAATAAkAAQACAA4AAAATAAoAAQACAA4AAAAUAAYAAQAFAA4AAAAUAAcAAQACAA4AAAAUAAgAAQACAA4AAAAUAAkAAQACAA4AAAAUAAoAAQACAA4AAAAVAAYAAQAHAA4AAAAVAAcAAQACAA4AAAAVAAgAAQACAA4AAAAVAAkAAQACAA4AAAAVAAoAAQACAA4AAAAWAAgAAQAFAA4AAAAWAAkAAQACAA4AAAAWAAoAAQACAA4AAAAXAAgAAQAFAA4AAAAXAAkAAQACAA4AAAAXAAoAAQACAA4AAAAYAAgAAQAFAA4AAAAYAAkAAQACAA4AAAAYAAoAAQACAA4AAAAZAAgAAQAFAA4AAAAZAAkAAQACAA4AAAAZAAoAAQACAA4AAAAaAAgAAQACAA4AAAAaAAkAAQACAA4AAAAaAAoAAQACAA4AAAAbAAcAAQAFAA4AAAAbAAgAAQACAA4AAAAbAAkAAQACAA4AAAAbAAoAAQACAA4AAAAcAAcAAQAFAA4AAAAcAAgAAQACAA4AAAAcAAkAAQACAA4AAAAcAAoAAQACAA4AAAAdAAcAAQAFAA4AAAAdAAgAAQACAA4AAAAdAAkAAQACAA4AAAAdAAoAAQACAA4AAAAeAAcAAQAFAA4AAAAeAAgAAQACAA4AAAAeAAkAAQACAA4AAAAeAAoAAQACAA4AAAAfAAcAAQAFAA4AAAAfAAgAAQACAA4AAAAfAAkAAQACAA4AAAAfAAoAAQACAA4AAAAgAAcAAQAFAA4AAAAgAAgAAQACAA4AAAAgAAkAAQACAA4AAAAgAAoAAQACAA4AAAAhAAcAAQAFAA4AAAAhAAgAAQACAA4AAAAhAAkAAQACAA4AAAAhAAoAAQACAA4AAAAiAAcAAQAFAA4AAAAiAAgAAQACAA4AAAAiAAkAAQACAA4AAAAiAAoAAQACAA4AAAAjAAcAAQAFAA4AAAAjAAgAAQACAA4AAAAjAAkAAQACAA4AAAAjAAoAAQACAA4AAAAkAAgAAQACAA4AAAAkAAkAAQACAA4AAAAkAAoAAQACAA4AAAAlAAgAAQACAA4AAAAlAAoAAQACAA4AAAAmAAcAAQAFAA4AAAAmAAgAAQACAA4AAAAmAAoAAQACAA4AAAAnAAcAAQAFAA4AAAAnAAgAAQACAA4AAAAnAAoAAQACAA4AAAAoAAcAAQAFAA4AAAAoAAgAAQACAA4AAAAoAAoAAQACAA4AAAApAAcAAQAFAA4AAAApAAgAAQACAA4AAAApAAoAAQACAA4AAAAqAAcAAQAFAA4AAAAqAAgAAQACAA4AAAAqAAoAAQACAA4AAAArAAcAAQAFAA4AAAArAAgAAQACAA4AAAArAAoAAQACAA4AAAAsAAcAAQAFAA4AAAAsAAgAAQACAA4AAAAsAAkAAQACAA4AAAAsAAoAAQACAA4AAAAtAAcAAQAFAA4AAAAtAAgAAQACAA4AAAAtAAkAAQACAA4AAAAtAAoAAQACAA4AAAAuAAcAAQAFAA4AAAAuAAgAAQACAA4AAAAuAAkAAQACAA4AAAAuAAoAAQACAA4AAAAvAAcAAQAFAA4AAAAvAAgAAQACAA4AAAAvAAkAAQACAA4AAAAvAAoAAQACAA4AAAAwAAcAAQAFAA4AAAAwAAgAAQACAA4AAAAwAAkAAQACAA4AAAAwAAoAAQACAA4AAAAxAAcAAQAFAA4AAAAxAAgAAQACAA4AAAAxAAkAAQACAA4AAAAxAAoAAQACAA4AAAAyAAcAAQAFAA4AAAAyAAgAAQACAA4AAAAyAAkAAQACAA4AAAAyAAoAAQACAA4AAAAzAAYAAQAGAA4AAAAzAAcAAQACAA4AAAAzAAgAAQACAA4AAAAzAAkAAQACAA4AAAAzAAoAAQACAA4AAAA0AAYAAQAFAA4AAAA0AAcAAQACAA4AAAA0AAgAAQACAA4AAAA0AAkAAQACAA4AAAA0AAoAAQACAA4AAAA1AAYAAQAFAA4AAAA1AAcAAQACAA4AAAA1AAgAAQACAA4AAAA1AAkAAQACAA4AAAA1AAoAAQACAA4AAAA2AAYAAQAFAA4AAAA2AAcAAQACAA4AAAA2AAgAAQACAA4AAAA2AAkAAQACAA4AAAA2AAoAAQACAA4AAAA3AAYAAQAHAA4AAAA3AAcAAQACAA4AAAA3AAgAAQACAA4AAAA3AAkAAQACAA4AAAA3AAoAAQACAA4AAAA4AAcAAQAFAA4AAAA4AAgAAQACAA4AAAA4AAkAAQACAA4AAAA4AAoAAQACAA4AAAA5AAcAAQAFAA4AAAA5AAgAAQACAA4AAAA5AAkAAQACAA4AAAA5AAoAAQACAA4AAAA6AAcAAQAFAA4AAAA6AAgAAQACAA4AAAA6AAkAAQACAA4AAAA6AAoAAQACAA4AAAA7AAAAAQACAA4AAAA7AAEAAQACAA4AAAA7AAIAAQACAA4AAAA7AAMAAQACAA4AAAA7AAQAAQACAA4AAAA7AAUAAQACAA4AAAA7AAYAAQACAA4AAAA7AAcAAQACAA4AAAA7AAgAAQACAA4AAAA7AAkAAQACAA4AAAA7AAoAAQACAA4AAAAXAAUAAQANAA4AAAAYAAUAAQARAA4AAAAaAAcAAQAFAA4AAAAlAAkAAQACAA4AAAAmAAkAAQACAA4AAAAnAAkAAQACAA4AAAAoAAkAAQACAA4AAAApAAkAAQACAA4AAAAqAAkAAQACAA4AAAArAAkAAQACAA4AAAA=")
+tile_set = ExtResource("8_20c78")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=1819060519]
+unique_name_in_owner = true
+position = Vector2(232, 328)
+
+[node name="Enemy" parent="Level" unique_id=1266953925 instance=ExtResource("11_lvv4x")]
+position = Vector2(2784, 461)
+start_direction = -1
+patrol_distance = 55.0
+
+[node name="AnimatedSprite2D" parent="Level/Enemy" index="0" unique_id=292875982]
+position = Vector2(0, -38.92)
+scale = Vector2(-0.81, 0.81)
+sprite_frames = ExtResource("ground_enemy")
+
+[node name="TorchA" parent="Level" unique_id=446673026 instance=ExtResource("torch")]
+position = Vector2(416, 416)
+
+[node name="TorchB" parent="Level" unique_id=272074864 instance=ExtResource("torch")]
+position = Vector2(736, 416)
+
+[node name="PassA" parent="Level" unique_id=1153012963 instance=ExtResource("torch_gate")]
+position = Vector2(928, 352)
+
+[node name="Bomb" parent="Level" unique_id=1677901703 instance=ExtResource("bomb")]
+position = Vector2(1888, 416)
+
+[node name="BreakableBlock" parent="Level" unique_id=960093160 instance=ExtResource("breakable_block")]
+position = Vector2(1952, 352)
+
+[node name="TorchC" parent="Level" unique_id=842146454 instance=ExtResource("torch")]
+position = Vector2(3168, 416)
+
+[node name="TorchD" parent="Level" unique_id=1943632856 instance=ExtResource("torch")]
+position = Vector2(3360, 352)
+
+[node name="PassB" parent="Level" unique_id=831006325 instance=ExtResource("torch_gate")]
+position = Vector2(3488, 288)
+
+[node name="TorchHint" type="Label" parent="Level" unique_id=629697247]
+offset_left = 180.0
+offset_top = 203.0
+offset_right = 890.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(1, 0.976, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 23
+text = "Meşalelerin yanına yaklaş ve E tuşuna basarak onları yak. Gerekli tüm meşaleler yandığında geçit açılır."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Title" type="Label" parent="Level/TorchHint" unique_id=1364386712]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 710.0
+theme_override_colors/font_color = Color(1, 0.976, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 27
+text = "Meşale"
+horizontal_alignment = 1
+
+[node name="Rotating1" parent="Level" unique_id=621770050 instance=ExtResource("wheel")]
+position = Vector2(1441, 481)
+
+[node name="Rotating2" parent="Level" unique_id=999314219 instance=ExtResource("wheel")]
+position = Vector2(1504, 481)
+
+[node name="Rotating3" parent="Level" unique_id=1656001554 instance=ExtResource("wheel")]
+position = Vector2(1568, 481)
+
+[node name="Rotating4" parent="Level" unique_id=1238383408 instance=ExtResource("wheel")]
+position = Vector2(1631, 481)
+
+[node name="DiscoveryStar" parent="." unique_id=1181517201 instance=ExtResource("star")]
+position = Vector2(1536, 253)
+star_id = 6
+
+[node name="DiscoveryStar12" parent="." unique_id=267527796 instance=ExtResource("star")]
+position = Vector2(3274, 280)
+star_id = 12
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=1338135554]
+
+[node name="GameUI" type="Control" parent="UserInterface" unique_id=624808296]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_um0jo")
+
+[node name="Score" type="Control" parent="UserInterface/GameUI" unique_id=653509310]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score" unique_id=1181334148]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 116.0
+offset_bottom = 116.0
+texture = ExtResource("7_ns8o6")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score" unique_id=215465603]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="KeyCounter" type="Control" parent="UserInterface/GameUI" unique_id=1658230887]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 140.0
+offset_right = 180.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/KeyCounter" unique_id=866932856]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 24.0
+offset_right = 113.0
+offset_bottom = 124.0
+texture = SubResource("AtlasTexture_82bm0")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/KeyCounter" unique_id=485350820]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("8_doswy")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="Progress" type="Control" parent="UserInterface" unique_id=1321844975]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("hud")
+level = 6
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1082253410]
+z_index = -10
+scroll_scale = Vector2(0.055, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1186489710]
+texture_filter = 1
+material = SubResource("winter_sky_material")
+texture = SubResource("sky0")
+centered = false
+
+[node name="FarHills" type="Parallax2D" parent="." unique_id=1866906789]
+z_index = -9
+scroll_scale = Vector2(0.18, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="FarHills" unique_id=1899965243]
+texture_filter = 1
+material = SubResource("far_snow")
+texture = SubResource("sky1")
+centered = false
+
+[node name="SnowHills" type="Parallax2D" parent="." unique_id=1081337215]
+z_index = -8
+scroll_scale = Vector2(0.34, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="SnowHills" unique_id=16261446]
+texture_filter = 1
+material = SubResource("near_snow")
+texture = SubResource("sky2")
+centered = false
+
+[connection signal="ignited" from="Level/TorchA" to="Level/PassA" method="register_torch"]
+[connection signal="ignited" from="Level/TorchB" to="Level/PassA" method="register_torch"]
+[connection signal="opened" from="Level/PassA" to="Level/TorchHint" method="hide"]
+[connection signal="reset" from="Level/PassA" to="Level/TorchHint" method="show"]
+[connection signal="exploded" from="Level/Bomb" to="Level/BreakableBlock" method="shatter"]
+[connection signal="ignited" from="Level/TorchC" to="Level/PassB" method="register_torch"]
+[connection signal="ignited" from="Level/TorchD" to="Level/PassB" method="register_torch"]
+
+[editable path="LevelFinishDoor"]
+[editable path="Coins/key"]
+[editable path="Level/Enemy"]

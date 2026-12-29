@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://w7m6tehvvy3g"]
+
+[ext_resource type="Script" uid="uid://ba2umthd5ts2v" path="res://Scripts/player.gd" id="1_qt7d6"]
+[ext_resource type="Texture2D" uid="uid://b6y0x30kytgmt" path="res://new character/character_pink_idle.png" id="2_v34u6"]
+[ext_resource type="Texture2D" uid="uid://dxp77wq60c2rr" path="res://Assets/Textures/CloudTexture.png" id="3_8vxmb"]
+[ext_resource type="Texture2D" uid="uid://c81d6oc0egxek" path="res://new character/character_pink_jump.png" id="3_ak25i"]
+[ext_resource type="Texture2D" uid="uid://cobl3j7sut45b" path="res://new character/character_pink_walk_a.png" id="4_fdt7q"]
+[ext_resource type="Texture2D" uid="uid://curtmd1dgl3gn" path="res://new character/character_pink_walk_b.png" id="5_k7ict"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4nss6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v34u6")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ak25i")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fdt7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_k7ict")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n4sts"]
+radius = 27.0
+height = 66.0
+
+[sub_resource type="Curve" id="Curve_m2jh0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.246032, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_3gc37"]
+offsets = PackedFloat32Array(0.25, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvbjh"]
+size = Vector2(58, 69)
+
+[node name="Player" type="CharacterBody2D" unique_id=1463600769 groups=["Player"]]
+script = ExtResource("1_qt7d6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2093442856]
+position = Vector2(0, -48)
+sprite_frames = SubResource("SpriteFrames_4nss6")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2013611923]
+position = Vector2(2.08165e-12, -33)
+shape = SubResource("CapsuleShape2D_n4sts")
+
+[node name="ParticleTrails" type="CPUParticles2D" parent="." unique_id=917935602]
+position = Vector2(2.08165e-12, -6)
+emitting = false
+amount = 20
+texture = ExtResource("3_8vxmb")
+lifetime = 0.4
+speed_scale = 0.8
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+damping_min = 1.0
+damping_max = 1.0
+scale_amount_min = 0.2
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_m2jh0")
+color_ramp = SubResource("Gradient_3gc37")
+
+[node name="DeathParticles" type="CPUParticles2D" parent="." unique_id=42135117]
+position = Vector2(2.08165e-12, -33)
+emitting = false
+amount = 20
+lifetime = 0.6
+one_shot = true
+speed_scale = 1.2
+explosiveness = 1.0
+lifetime_randomness = 0.4
+emission_shape = 2
+emission_sphere_radius = 50.0
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+damping_min = 1.0
+damping_max = 1.0
+scale_amount_min = 15.0
+scale_amount_max = 30.0
+scale_amount_curve = SubResource("Curve_m2jh0")
+color_ramp = SubResource("Gradient_3gc37")
+
+[node name="Collision" type="Area2D" parent="." unique_id=702324073]
+position = Vector2(2.08165e-12, -48)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=266370839]
+position = Vector2(0, 14.5)
+shape = SubResource("RectangleShape2D_tvbjh")
+
+[connection signal="body_entered" from="Collision" to="." method="_on_collision_body_entered"]

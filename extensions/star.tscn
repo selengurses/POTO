@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/star.gd" id="star"]
+
+[sub_resource type="CircleShape2D" id="hit"]
+radius = 18.0
+
+[node name="DiscoveryStar" type="Area2D"]
+collision_layer = 0
+z_index = 2
+script = ExtResource("star")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("hit")
+
+[node name="Star" type="Sprite2D" parent="."]
+
+[node name="Glint" type="Sprite2D" parent="Star"]
+position = Vector2(14, -14)
+texture_filter = 1
+

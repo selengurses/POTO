@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/bomb.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="sheet"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_SciFi_Laser_Zap_01.wav" id="sound"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/DynaPuff/DynaPuff-SemiBold.ttf" id="font"]
+
+[sub_resource type="CircleShape2D" id="sensor"]
+radius = 27.0
+
+[node name="Bomb" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("sheet")
+region_enabled = true
+region_rect = Rect2(195, 65, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("sensor")
+
+[node name="Fuse" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Warning" type="Label" parent="."]
+visible = false
+z_index = 2
+offset_left = -190.0
+offset_top = -252.0
+offset_right = 190.0
+offset_bottom = -212.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+text = "Geri çekil!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Burst" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sound")
+bus = &"SFX"
+volume_db = -5.0
+pitch_scale = 0.55
+

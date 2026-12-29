@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/checkpoint.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="font"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_UI_Clear_Bell_Ding_01.wav" id="chime"]
+
+[sub_resource type="RectangleShape2D" id="touch"]
+size = Vector2(48, 60)
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("touch")
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(-54, -6)
+
+[node name="Flag" type="Sprite2D" parent="."]
+position = Vector2(0, -32)
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(780, 130, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="Tutorial" type="Label" parent="."]
+visible = false
+offset_left = -320.0
+offset_top = -246.0
+offset_right = 250.0
+offset_bottom = -188.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+text = "Bayrağa dokunarak ilerlemeni kaydet. Ölürsen buradan devam edersin."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Title" type="Label" parent="Tutorial"]
+offset_top = -36.0
+offset_right = 570.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.976, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+text = "Kontrol Noktası"
+horizontal_alignment = 1
+
+[node name="Activated" type="Label" parent="."]
+visible = false
+offset_left = -250.0
+offset_top = -245.0
+offset_right = 250.0
+offset_bottom = -199.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+text = "Kontrol noktası etkinleştirildi!"
+horizontal_alignment = 1
+
+[node name="Notice" type="Timer" parent="."]
+wait_time = 1.8
+one_shot = true
+
+[node name="Chime" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("chime")
+volume_db = -9.0
+bus = &"SFX"

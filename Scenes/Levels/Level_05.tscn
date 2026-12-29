@@ -1,0 +1,288 @@
+[gd_scene format=4 uid="uid://dg1phv1244omh"]
+
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="1_rh1lt"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="2_0vmjn"]
+[ext_resource type="Script" uid="uid://g6oa1rfikatd" path="res://Scripts/GameManager.gd" id="3_vsbkt"]
+[ext_resource type="TileSet" uid="uid://txgs4rifekuk" path="res://new_tile_set.tres" id="4_0vmjn"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="4_yuotg"]
+[ext_resource type="FontFile" uid="uid://dpo0oahgr7bj4" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="5_yeqxr"]
+[ext_resource type="Script" uid="uid://domyi75bwl5ad" path="res://Scripts/GameUI.gd" id="6_7u26f"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="7_o02v4"]
+[ext_resource type="PackedScene" path="res://extensions/bomb.tscn" id="bomb"]
+[ext_resource type="Script" uid="uid://dlsrb11rgmv50" path="res://Scripts/LevelFinishDoor.gd" id="finish"]
+[ext_resource type="FontFile" uid="uid://dpo0oahgr7bj4" path="res://Assets/Fonts/DynaPuff/DynaPuff-Medium.ttf" id="hint"]
+[ext_resource type="Script" uid="uid://gunxtr1i5wlq" path="res://extensions/hud.gd" id="hud"]
+[ext_resource type="Script" uid="uid://d0237gpu6x0of" path="res://extensions/landscape.gd" id="land"]
+[ext_resource type="PackedScene" uid="uid://ctvmpjbtl6jlw" path="res://Scenes/Prefabs/key.tscn" id="level_key"]
+[ext_resource type="PackedScene" uid="uid://cbcqmoo7ya17t" path="res://Scenes/Levels/Level_06.tscn" id="six"]
+[ext_resource type="Texture2D" uid="uid://35ywiwlj81tw" path="res://extensions/scenery/5_0.png" id="sky0"]
+[ext_resource type="Texture2D" uid="uid://cjfvitisl0xoo" path="res://extensions/scenery/5_1.png" id="sky1"]
+[ext_resource type="Texture2D" uid="uid://cbrtgvr6jsror" path="res://extensions/scenery/5_2.png" id="sky2"]
+[ext_resource type="PackedScene" path="res://extensions/star.tscn" id="star"]
+[ext_resource type="VideoStream" uid="uid://bb023v525ukhh" path="res://Videos/level_06.ogv" id="video"]
+[ext_resource type="PackedScene" uid="uid://cb4kb8up08cx5" path="res://Scenes/Prefabs/rotating.tscn" id="wheel"]
+[ext_resource type="PackedScene" path="res://extensions/breakable_block.tscn" id="wood"]
+
+[sub_resource type="FontVariation" id="FontVariation_1bssr"]
+
+[sub_resource type="AtlasTexture" id="level_key_icon"]
+atlas = ExtResource("4_yuotg")
+region = Rect2(456, 272, 48, 32)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="finish_zone"]
+size = Vector2(52, 120)
+
+[node name="Level_05" type="Node2D" unique_id=261396797]
+
+[node name="Player" parent="." unique_id=1933826880 instance=ExtResource("1_rh1lt")]
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1876965]
+position = Vector2(16, 36)
+limit_left = 0
+limit_right = 2881
+limit_bottom = 705
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="." unique_id=246937977]
+
+[node name="key" parent="Coins" unique_id=2127319970 instance=ExtResource("level_key")]
+position = Vector2(1903, 322)
+is_key = true
+
+[node name="Sprite2D" parent="Coins/key" index="0" unique_id=2098246619]
+region_rect = Rect2(456, 272, 48, 32)
+
+[node name="Coin" parent="Coins" unique_id=974788479 instance=ExtResource("2_0vmjn")]
+position = Vector2(603, 392)
+
+[node name="Coin2" parent="Coins" unique_id=1930404795 instance=ExtResource("2_0vmjn")]
+position = Vector2(864, 353)
+
+[node name="Coin3" parent="Coins" unique_id=507696799 instance=ExtResource("2_0vmjn")]
+position = Vector2(1131, 398)
+
+[node name="GameManager" type="Node2D" parent="." unique_id=659187669]
+script = ExtResource("3_vsbkt")
+
+[node name="Level" type="Node2D" parent="." unique_id=1706333609]
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=2063655338 groups=["Traps"]]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAKAAgAAQAAAAcAAAALAAgAAQAAAAcAAAAMAAgAAQAAAAcAAAANAAgAAQAAAAcAAAAOAAgAAQAAAAcAAAAPAAgAAQAAAAcAAAAQAAgAAQAAAAcAAAA=")
+tile_set = ExtResource("4_0vmjn")
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=1039858999]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAcAAQALAAkAAAABAAcAAQALAAkAAAACAAcAAQALAAkAAAADAAcAAQALAAkAAAAEAAcAAQALAAkAAAAFAAcAAQALAAkAAAAGAAcAAQALAAkAAAAHAAcAAQALAAkAAAAIAAcAAQALAAkAAAAJAAcAAQALAAkAAAAAAAgAAQAIAAkAAAAAAAkAAQAIAAkAAAABAAgAAQAIAAkAAAABAAkAAQAIAAkAAAACAAgAAQAIAAkAAAACAAkAAQAIAAkAAAADAAgAAQAIAAkAAAADAAkAAQAIAAkAAAAEAAgAAQAIAAkAAAAEAAkAAQAIAAkAAAAFAAgAAQAIAAkAAAAFAAkAAQAIAAkAAAAGAAgAAQAIAAkAAAAGAAkAAQAIAAkAAAAHAAgAAQAIAAkAAAAHAAkAAQAIAAkAAAAIAAgAAQAIAAkAAAAIAAkAAQAIAAkAAAAJAAgAAQAIAAkAAAAJAAkAAQAIAAkAAAAMAAcAAQAOAAkAAAANAAcAAQAOAAkAAAAOAAcAAQAOAAkAAAARAAcAAQALAAkAAAASAAcAAQALAAkAAAATAAcAAQALAAkAAAAUAAcAAQALAAkAAAAVAAcAAQALAAkAAAARAAgAAQAIAAkAAAASAAgAAQAIAAkAAAASAAkAAQAIAAkAAAATAAkAAQAIAAkAAAAUAAkAAQAIAAkAAAAVAAkAAQAIAAkAAAAVAAgAAQAIAAkAAAAUAAgAAQAIAAkAAAARAAkAAQAIAAkAAAAKAAkAAQAIAAkAAAALAAkAAQAIAAkAAAAMAAkAAQAIAAkAAAANAAkAAQAIAAkAAAAOAAkAAQAIAAkAAAAPAAkAAQAIAAkAAAAQAAkAAQAIAAkAAAAAAAoAAQAIAAkAAAABAAoAAQAIAAkAAAACAAoAAQAIAAkAAAADAAoAAQAIAAkAAAAEAAoAAQAIAAkAAAAFAAoAAQAIAAkAAAAGAAoAAQAIAAkAAAAHAAoAAQAIAAkAAAAIAAoAAQAIAAkAAAAJAAoAAQAIAAkAAAAKAAoAAQAIAAkAAAALAAoAAQAIAAkAAAAMAAoAAQAIAAkAAAANAAoAAQAIAAkAAAAOAAoAAQAIAAkAAAAPAAoAAQAIAAkAAAAQAAoAAQAIAAkAAAARAAoAAQAIAAkAAAASAAoAAQAIAAkAAAATAAoAAQAIAAkAAAAUAAoAAQAIAAkAAAAVAAoAAQAIAAkAAAAWAAcAAQALAAkAAAAXAAcAAQALAAkAAAAYAAcAAQALAAkAAAAZAAcAAQALAAkAAAAaAAcAAQALAAkAAAAbAAcAAQALAAkAAAAcAAcAAQALAAkAAAAdAAcAAQALAAkAAAAeAAcAAQALAAkAAAAWAAgAAQAIAAkAAAAWAAkAAQAIAAkAAAAWAAoAAQAIAAkAAAAXAAoAAQAIAAkAAAAXAAkAAQAIAAkAAAAXAAgAAQAIAAkAAAAYAAoAAQAIAAkAAAAYAAkAAQAIAAkAAAAYAAgAAQAIAAkAAAAZAAgAAQAIAAkAAAAZAAkAAQAIAAkAAAAZAAoAAQAIAAkAAAAaAAkAAQAIAAkAAAAaAAgAAQAIAAkAAAAaAAoAAQAIAAkAAAAbAAgAAQAIAAkAAAAbAAkAAQAIAAkAAAAcAAoAAQAIAAkAAAAcAAkAAQAIAAkAAAAcAAgAAQAIAAkAAAAdAAkAAQAIAAkAAAAdAAgAAQAIAAkAAAAeAAkAAQAIAAkAAAAeAAoAAQAIAAkAAAAdAAoAAQAIAAkAAAAbAAoAAQAIAAkAAAAeAAgAAQAIAAkAAAAfAAcAAQALAAkAAAAfAAgAAQAIAAkAAAAfAAkAAQAIAAkAAAAfAAoAAQAIAAkAAAAgAAcAAQALAAkAAAAgAAgAAQAIAAkAAAAgAAkAAQAIAAkAAAAgAAoAAQAIAAkAAAAhAAcAAQALAAkAAAAhAAgAAQAIAAkAAAAhAAkAAQAIAAkAAAAhAAoAAQAIAAkAAAAiAAcAAQALAAkAAAAiAAgAAQAIAAkAAAAiAAkAAQAIAAkAAAAiAAoAAQAIAAkAAAAjAAcAAQALAAkAAAAjAAgAAQAIAAkAAAAjAAkAAQAIAAkAAAAjAAoAAQAIAAkAAAAkAAcAAQALAAkAAAAkAAgAAQAIAAkAAAAkAAkAAQAIAAkAAAAkAAoAAQAIAAkAAAAlAAcAAQALAAkAAAAlAAgAAQAIAAkAAAAlAAkAAQAIAAkAAAAlAAoAAQAIAAkAAAAmAAcAAQALAAkAAAAmAAgAAQAIAAkAAAAmAAkAAQAIAAkAAAAmAAoAAQAIAAkAAAAnAAcAAQALAAkAAAAnAAgAAQAIAAkAAAAnAAkAAQAIAAkAAAAnAAoAAQAIAAkAAAAoAAYAAQALAAkAAAAoAAcAAQAIAAkAAAAoAAgAAQAIAAkAAAAoAAkAAQAIAAkAAAAoAAoAAQAIAAkAAAApAAYAAQALAAkAAAApAAcAAQAIAAkAAAApAAgAAQAIAAkAAAApAAkAAQAIAAkAAAApAAoAAQAIAAkAAAAqAAYAAQALAAkAAAAqAAcAAQAIAAkAAAAqAAgAAQAIAAkAAAAqAAkAAQAIAAkAAAAqAAoAAQAIAAkAAAArAAYAAQALAAkAAAArAAcAAQAIAAkAAAArAAgAAQAIAAkAAAArAAkAAQAIAAkAAAArAAoAAQAIAAkAAAAsAAYAAQALAAkAAAAsAAcAAQAIAAkAAAAsAAgAAQAIAAkAAAAsAAkAAQAIAAkAAAAsAAoAAQAIAAkAAAAtAAAAAQAJAAkAAAAtAAEAAQAJAAkAAAAtAAIAAQAJAAkAAAAtAAMAAQAJAAkAAAAtAAQAAQAJAAkAAAAtAAUAAQAJAAkAAAAtAAYAAQAJAAkAAAAtAAcAAQAJAAkAAAAtAAgAAQAJAAkAAAAtAAkAAQAJAAkAAAAtAAoAAQAJAAkAAAATAAgAAQAIAAkAAAA=")
+tile_set = ExtResource("4_0vmjn")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=254966603]
+unique_name_in_owner = true
+position = Vector2(232, 328)
+
+[node name="Bomb" parent="Level" unique_id=475002786 node_paths=PackedStringArray("tutorial_hint") instance=ExtResource("bomb")]
+position = Vector2(2272, 416)
+tutorial_hint = NodePath("../BombHint")
+warning_text = "Dikkat! Geri çekil!"
+
+[node name="BreakableBlock" parent="Level" unique_id=913816025 instance=ExtResource("wood")]
+position = Vector2(2336, 352)
+
+[node name="BombHint" type="Label" parent="Level" unique_id=528463026]
+visible = false
+offset_left = 1935.0
+offset_top = 164.0
+offset_right = 2495.0
+offset_bottom = 223.0
+theme_override_colors/font_color = Color(1, 0.976, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("hint")
+theme_override_font_sizes/font_size = 20
+text = "Bombanın yanına yaklaş ve E tuşuna basarak etkinleştir. Patlamadan önce güvenli mesafeye çekil!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Title" type="Label" parent="Level/BombHint" unique_id=790418839]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 560.0
+theme_override_colors/font_color = Color(1, 0.976, 0.93, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.21, 0.32, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("hint")
+theme_override_font_sizes/font_size = 27
+text = "Bomba"
+horizontal_alignment = 1
+
+[node name="Rotating1" parent="Level" unique_id=795507276 instance=ExtResource("wheel")]
+position = Vector2(470, 420)
+
+[node name="Rotating2" parent="Level" unique_id=1884671650 instance=ExtResource("wheel")]
+position = Vector2(1670, 420)
+
+[node name="TutorialText" type="Node2D" parent="." unique_id=1682109592]
+
+[node name="Credits" type="Label" parent="TutorialText" unique_id=613365102]
+visible = false
+offset_left = 1325.0
+offset_top = 242.0
+offset_right = 1874.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_1bssr")
+theme_override_font_sizes/font_size = 32
+text = "Oyunu bitirmeyi başardın. Tebrikler!"
+horizontal_alignment = 1
+
+[node name="DiscoveryStar" parent="." unique_id=1784475290 instance=ExtResource("star")]
+position = Vector2(1320, 264)
+star_id = 5
+
+[node name="DiscoveryStar11" parent="." unique_id=616110743 instance=ExtResource("star")]
+position = Vector2(2592, 285)
+star_id = 11
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=892396112]
+
+[node name="GameUI" type="Control" parent="UserInterface" unique_id=209625219]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_7u26f")
+
+[node name="Score" type="Control" parent="UserInterface/GameUI" unique_id=1622132585]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score" unique_id=952092747]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 116.0
+offset_bottom = 116.0
+texture = ExtResource("7_o02v4")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score" unique_id=317010191]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("5_yeqxr")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="KeyCounter" type="Control" parent="UserInterface/GameUI" unique_id=1036181054]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 140.0
+offset_right = 180.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/KeyCounter" unique_id=382141136]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 24.0
+offset_right = 113.0
+offset_bottom = 124.0
+texture = SubResource("level_key_icon")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/KeyCounter" unique_id=1239456091]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("5_yeqxr")
+theme_override_font_sizes/font_size = 32
+text = "0/1"
+
+[node name="Progress" type="Control" parent="UserInterface" unique_id=75070645]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("hud")
+level = 5
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=74378692]
+z_index = -10
+scroll_scale = Vector2(0.055, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1969148595]
+texture_filter = 1
+texture = ExtResource("sky0")
+centered = false
+
+[node name="FarHills" type="Parallax2D" parent="." unique_id=1908318814]
+z_index = -9
+scroll_scale = Vector2(0.18, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="FarHills" unique_id=1587278968]
+texture_filter = 1
+texture = ExtResource("sky1")
+centered = false
+
+[node name="NearHills" type="Parallax2D" parent="." unique_id=123287263]
+z_index = -8
+scroll_scale = Vector2(0.34, 0)
+script = ExtResource("land")
+
+[node name="Sprite2D" type="Sprite2D" parent="NearHills" unique_id=2027997179]
+texture_filter = 1
+texture = ExtResource("sky2")
+centered = false
+
+[node name="LevelFinishDoor" type="Area2D" parent="." unique_id=1646951755]
+position = Vector2(2800, 324)
+collision_layer = 0
+script = ExtResource("finish")
+next_scene = ExtResource("six")
+ending_video = ExtResource("video")
+
+[node name="Door" type="Sprite2D" parent="LevelFinishDoor" unique_id=570826801]
+position = Vector2(-82, -36)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_yuotg")
+region_enabled = true
+region_rect = Rect2(384, 320, 64, 128)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelFinishDoor" unique_id=1529714868]
+position = Vector2(-79, 0)
+shape = SubResource("finish_zone")
+
+[connection signal="exploded" from="Level/Bomb" to="Level/BreakableBlock" method="shatter"]
+[connection signal="body_entered" from="LevelFinishDoor" to="LevelFinishDoor" method="_on_body_entered"]
+
+[editable path="Coins/key"]

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://extensions/spring.gd" id="spring"]
+[ext_resource type="Texture2D" path="res://Assets/Spritesheet/spritesheet-tiles-default.png" id="atlas"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/DS_Game_Platformer_Jump_01.wav" id="sound"]
+
+[node name="Spring" type="Node2D"]
+process_physics_priority = 10
+script = ExtResource("spring")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -32)
+texture = ExtResource("atlas")
+region_enabled = true
+region_rect = Rect2(130, 455, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="RestoreSprite" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="SpringSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sound")
+volume_db = -8.0
+pitch_scale = 1.2
+bus = &"SFX"
+
+[connection signal="timeout" from="RestoreSprite" to="." method="_on_restore_sprite_timeout"]
